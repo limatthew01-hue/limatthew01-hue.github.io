@@ -69,115 +69,104 @@ if (filterGroup) {
         }
     });
 }
-// Loop the personal code only while it is visible. Hover or keyboard focus
-// reveals the full text and pauses the animation; reduced motion is static.
+// Type the introduction continuously while it's on screen. Keep the full
+// text available for screen readers and for people who prefer less motion.
 const sample = document.querySelector("[data-typing-sample]");
 const code = sample?.querySelector("code");
-if (sample && code) {
+if (sample && code?.textContent.trim()) {
+    const holdMs = 2000;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const original = code.innerHTML;
     const accessible = document.createElement("span");
     accessible.className = "sr-only";
     accessible.textContent = code.textContent;
     sample.append(accessible);
     code.setAttribute("aria-hidden", "true");
+
+    // Split text once. Invisible letters occupy their normal space, so the
+    // rest of the page stays in place as each line appears and repeats.
+    const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode())
+        nodes.push(walker.currentNode);
+    const letters = [];
+    const schedule = [];
+    let duration = 0;
+    for (const node of nodes) {
+        const fragment = document.createDocumentFragment();
+        for (const letter of node.data) {
+            const span = document.createElement("span");
+            span.textContent = letter;
+            duration += letter === "\n" ? 120
+                : letter === " " ? 5 : 16 + ((letters.length * 7) % 13);
+            letters.push(span);
+            schedule.push(duration);
+            fragment.append(span);
+        }
+        node.replaceWith(fragment);
+    }
+
     let frame = 0;
     let timer = 0;
     let visible = false;
-    let hovered = false;
-    let focused = false;
-    const eligible = () => visible && !hovered && !focused
-        && !motion.matches && !document.hidden;
-    const stop = () => {
+    let reading = false;
+    const canPlay = () => visible && !reading && !motion.matches && !document.hidden;
+
+    function play() {
         cancelAnimationFrame(frame);
         window.clearTimeout(timer);
-        code.innerHTML = original;
-        sample.dataset.typingState = "complete";
-    };
-    const start = () => {
-        stop();
-        if (!eligible())
+        if (!canPlay()) {
+            for (const letter of letters)
+                letter.className = "";
+            sample.dataset.typingState = "complete";
             return;
-        const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
-        const nodes = [];
-        while (walker.nextNode())
-            nodes.push(walker.currentNode);
-        const letters = [];
-        for (const node of nodes) {
-            const fragment = document.createDocumentFragment();
-            for (const letter of node.data) {
-                const span = document.createElement("span");
-                span.textContent = letter;
-                span.className = "typing-pending";
-                letters.push(span);
-                fragment.append(span);
-            }
-            node.replaceWith(fragment);
         }
+        for (const letter of letters)
+            letter.className = "typing-pending";
         sample.dataset.typingState = "typing";
-        const schedule = [];
-        let duration = 0;
-        letters.forEach((letter, i) => {
-            duration += letter.textContent === "\n" ? 120
-                : letter.textContent === " " ? 5 : 16 + ((i * 7) % 13);
-            schedule.push(duration);
-        });
         let position = 0;
         const started = performance.now();
-        letters[0]?.classList.add("typing-cursor");
-        const tick = (now) => {
-            while (position < letters.length && (schedule[position] ?? 0) <= now - started) {
-                letters[position]?.classList.remove("typing-pending", "typing-cursor");
-                position++;
-            }
-            if (position >= letters.length) {
-                stop();
-                if (eligible())
-                    timer = window.setTimeout(start, 5000);
+        function tick(now) {
+            while (position < letters.length && schedule[position] <= now - started)
+                letters[position++].className = "";
+            if (position === letters.length) {
+                sample.dataset.typingState = "complete";
+                timer = window.setTimeout(play, holdMs);
                 return;
             }
-            letters[position]?.classList.add("typing-cursor");
+            letters[position].className = "typing-pending typing-cursor";
             frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-    };
-    const resume = () => {
-        stop();
-        if (eligible())
-            timer = window.setTimeout(start, 5000);
-    };
-    sample.addEventListener("pointerenter", event => {
-        if (event.pointerType === "mouse") {
-            hovered = true;
-            stop();
+        }
+        tick(started);
+    }
+
+    // A pointer resting on the sample, including after a tap, must not pause it.
+    sample.addEventListener("focus", () => {
+        if (sample.matches(":focus-visible")) {
+            reading = true;
+            play();
         }
     });
-    sample.addEventListener("pointerleave", event => {
-        if (event.pointerType === "mouse") {
-            hovered = false;
-            resume();
+    sample.addEventListener("blur", () => {
+        if (reading) {
+            reading = false;
+            play();
         }
     });
-    sample.addEventListener("focus", () => { focused = true; stop(); });
-    sample.addEventListener("blur", () => { focused = false; resume(); });
-    motion.addEventListener("change", resume);
-    document.addEventListener("visibilitychange", resume);
+    motion.addEventListener("change", play);
+    document.addEventListener("visibilitychange", play);
     if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(entries => {
-            const next = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.1);
-            if (next === visible)
-                return;
-            visible = next;
-            if (visible)
-                start();
-            else
-                stop();
+            const entry = entries[entries.length - 1];
+            const next = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+            if (next !== visible) {
+                visible = next;
+                play();
+            }
         }, { threshold: 0.1 });
         observer.observe(sample);
-    }
-    else {
+    } else {
         visible = true;
-        start();
+        play();
     }
 }
 // Only expose interactive controls when the underlying recorded results are available.
