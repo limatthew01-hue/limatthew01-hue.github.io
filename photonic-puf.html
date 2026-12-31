@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photonic PUF Simulation | Matthew Li</title>
+  <meta name="description" content="Matthew Li’s silicon photonics research at Tufts University, including Mach-Zehnder interferometer simulations.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Photonic PUF Simulation | Matthew Li">
+  <meta property="og:description" content="Matthew Li’s silicon photonics research at Tufts University, including Mach-Zehnder interferometer simulations.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>Hardware security research</p>
+       <p>Python&nbsp;· Photonics&nbsp;· Machine learning</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">Photonic PUF Simulation</h1>
+    <p class="project-status">Tufts University · Research in progress<br/>Working with Prof. Yingjie Lao</p>
+
+<p>I study silicon-photonic physical unclonable functions (PUFs): devices whose responses depend on small fabrication differences. I'm building Python simulations and machine learning benchmarks to examine how well an attacker can learn their challenge-response behavior.</p>
+
+<h2>Model and Validation</h2>
+
+<p>The starting point is a Mach-Zehnder interferometer (MZI) modeled with two 50/50 couplers and a phase shifter. I checked its transfer-matrix response against the analytical transfer curve before using the model in an eight-stage cascade.</p>
+
+<figure class="project-figure">
+<img alt="The simulated and analytical output-power curves coincide, falling from one to zero and returning to one over a phase sweep from zero to two pi radians" height="500" src="images/mzi-model-check.svg" width="880"/>
+<figcaption>Single-MZI validation using my transfer-matrix simulation code. Physical device testing is a later stage of the project.</figcaption>
+</figure>
+
+<details class="model-code"><summary>View the core transfer-matrix model</summary><pre><code>def mzi_transfer(phase):
+    dc = (1 / np.sqrt(2)) * np.array([[1, 1j], [1j, 1]])
+    ps = np.array([[np.exp(1j * phase), 0], [0, 1]])
+    return dc @ ps @ dc
+
+output = mzi_transfer(phase) @ np.array([1, 0])
+response_power = abs(output[1]) ** 2</code></pre></details>
+
+<p>To represent fabrication variation, the baseline code assigns each stage a reproducible random phase offset. A separate study compares responses across 20 simulated chip instances using the same set of 500 challenges.</p>
+
+<p>In a 361-point phase sweep, the ideal interferometer model agreed with the analytical output power within <strong>6.7 × 10<sup>−16</sup></strong>. All 10,000 normalized power readings across the modeled chips stayed within the physical bounds of zero and one.</p>
+
+<p class="project-links"><a href="https://github.com/limatthew01-hue/Phothonic_puf/blob/c5063e4cdda2b90fe0a232e09bf7a58b125f3895/results/optical-model-check.json" rel="noopener noreferrer" target="_blank">View the optical model check and seeds</a></p>
+
+<h2>Attack Benchmark</h2>
+
+<p>The initial benchmark uses support-vector regression (SVR) and a multilayer perceptron (MLP) to predict the response of one simulated chip. Its configuration uses 5,000 challenge-response pairs, an 80/20 train/test split, and root-mean-square error (RMSE) on held-out responses.</p>
+
+<p>I use NumPy for the optical model and data generation, scikit-learn for these attack models, and Matplotlib for response distributions and model checks.</p>
+
+<h2>Current Benchmark Direction</h2>
+
+<p>Following Prof. Lao's feedback, the next phase is to compare more attack models under a common classification protocol. The evaluation will measure how many challenge-response pairs are needed to reach prediction-accuracy thresholds of 85% and 90%.</p>
+
+<p>The comparison also needs to hold across different simulated chip instances before drawing a conclusion about an architecture's resistance to machine learning attacks.</p>
+
+<h2 id="writing">Research Writing</h2>
+
+<p class="project-status">Manuscript in preparation</p>
+
+<p>I've drafted the opening sections of a simulation-focused manuscript and am developing the methodology around the code and benchmark protocol. Prof. Lao's proposed path is a short paper based on simulation results, with a later extension after device fabrication and experimental evaluation.</p>
+
+<p><a href="https://github.com/limatthew01-hue/Phothonic_puf" rel="noopener noreferrer" target="_blank">Research code on GitHub</a></p>
+
+<ul class="actions">
+  <li><a class="button" href="index.html#portfolio">Back to Portfolio</a></li>
+  <li><a class="button" download="Matthew_Li_Resume.pdf" href="assets/Matthew_Li_Resume.pdf">Resume</a></li>
+</ul>
+
+  </section>
+  </main>
+</body>
+</html>

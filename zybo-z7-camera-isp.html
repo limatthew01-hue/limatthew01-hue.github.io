@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AXI4-Stream Image Signal Processor | Matthew Li</title>
+  <meta name="description" content="A RAW10 pipeline running synthetic 720p frames on a Zybo Z7-20 with controlled AXI4-Stream stalls and CRC-32 checking.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AXI4-Stream Image Signal Processor | Matthew Li">
+  <meta property="og:description" content="A RAW10 pipeline running synthetic 720p frames on a Zybo Z7-20 with controlled AXI4-Stream stalls and CRC-32 checking.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>FPGA imaging</p>
+       <p>Verilog&nbsp;· AXI4-Stream&nbsp;· Verilator</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">AXI4-Stream Image Signal Processor</h1>
+    <p>What happens when a video pipeline has a pixel ready and the next stage stops accepting data? I tested that on a Zybo Z7-20 with a stream of synthetic 1280 × 720 frames. The FPGA sustained <strong>117.4–118.4 frames per second</strong> while the receiver paused every eighth cycle.</p>
+
+<div class="run-links">
+  <p>30/30 checks across three reloads · 1,541 LUTs · 1,097 flip-flops · 140.65 MHz post-route Fmax</p>
+  <p><a href="https://github.com/limatthew01-hue/zybo-z7-camera-isp" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://github.com/limatthew01-hue/zybo-z7-camera-isp/blob/9cfb77dd0e39adc2e74cdafd613ce5f17e5d6392/results/hardware_validation.json" target="_blank" rel="noopener noreferrer">Log for one reload</a> · <a href="https://github.com/limatthew01-hue/zybo-z7-camera-isp/blob/9cfb77dd0e39adc2e74cdafd613ce5f17e5d6392/results/openxc7_build_summary.json" target="_blank" rel="noopener noreferrer">Timing and resources</a> · <a href="fpga-digital-design.html#results">All five designs</a></p>
+  </div>
+
+<figure class="project-figure">
+  <a href="images/isp-rtl.png"><img src="images/isp-rtl.png" width="1280" height="720" alt="Simulated RGB frame with eight color bars above a grayscale step pattern"></a>
+  <figcaption>I reconstructed this frame from Verilator output. On the FPGA I verified the pixel count and frame checksum. The test used an on-chip pattern generator, with no camera or HDMI display attached.</figcaption>
+</figure>
+
+<h2>From RAW10 to RGB</h2>
+<p>Each 40-bit word contains four 10-bit Bayer samples. I unpacked them into a pixel stream and used two block RAM line buffers to form a moving 3 × 3 window. A bilinear filter estimates the missing colors at each pixel. Three gamma lookup tables convert the result to 8 bits per channel.</p>
+
+<h2 id="backpressure">Holding a pixel through a stall</h2>
+<p>AXI4-Stream transfers a pixel only when both <code>valid</code> and <code>ready</code> are high. The <a href="https://github.com/limatthew01-hue/zybo-z7-camera-isp/blob/9cfb77dd0e39adc2e74cdafd613ce5f17e5d6392/board/selftest_top.v#L73">test receiver</a> lowers <code>ready</code> for one cycle out of eight. The pipeline must hold the pixel and its line and frame markers until the receiver accepts them.</p>
+
+<div class="table-wrapper" role="region" tabindex="0" aria-label="Results for a single recorded FPGA reload">
+<table><thead><tr><th scope="col">One recorded reload</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Accepted pixels per frame</th><td>921,600</td></tr>
+<tr><th scope="row">Frame CRC-32</th><td>0x7E01D2F5</td></tr>
+<tr><th scope="row">Stalls in 0.5 seconds</th><td>7,854,180</td></tr>
+<tr><th scope="row">Throughput</th><td>117.51 fps (108.30 MPix/s)</td></tr>
+</tbody></table></div>
+
+<h2>Checking the checker</h2>
+<p>First, I stressed the 720p Verilator test with 333,087 stalls. The frame checksum matched the FPGA result. Then I injected a fault through JTAG and confirmed the error stayed latched. After reset, the hardware reported six good frames and no bad ones.</p>
+<p>A camera test would also have to cover the sensor, MIPI receiver and display path. Those interfaces sit outside this test.</p>
+<p class="project-links"><a href="https://github.com/limatthew01-hue/zybo-z7-camera-isp/blob/9cfb77dd0e39adc2e74cdafd613ce5f17e5d6392/results/rtl.png">Original simulated frame</a> · <a href="https://github.com/limatthew01-hue/zybo-z7-camera-isp/blob/9cfb77dd0e39adc2e74cdafd613ce5f17e5d6392/results/hardware_validation.txt">Board test log</a> · <a href="https://github.com/limatthew01-hue/zybo-z7-camera-isp/blob/9cfb77dd0e39adc2e74cdafd613ce5f17e5d6392/docs/pipeline.md">Pipeline notes</a></p>
+<ul class="actions"><li><a class="button" href="index.html#portfolio">Back to Portfolio</a></li></ul>
+
+  </section>
+  </main>
+</body>
+</html>

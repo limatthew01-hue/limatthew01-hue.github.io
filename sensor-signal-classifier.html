@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor Signal Classifier | Matthew Li</title>
+  <meta name="description" content="A sensor-signal machine-learning project with device-disjoint evaluation, baseline comparisons, and a noise stress test.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sensor Signal Classifier | Matthew Li">
+  <meta property="og:description" content="A sensor-signal machine-learning project with device-disjoint evaluation, baseline comparisons, and a noise stress test.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>Machine learning</p>
+       <p>Python&nbsp;· scikit-learn&nbsp;· Signal analysis</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">Sensor Signal Classifier</h1>
+    <p>A supervised-learning project for four simulated signal conditions: normal, clipped, dropout, and interference. I compared learned models with fixed engineering rules, then tested how the models behaved when the noise changed.</p>
+
+<p class="project-status">Personal project · scikit-learn · Synthetic data · 16 tests passed</p>
+
+<ul class="actions">
+  <li><a class="button" href="https://github.com/limatthew01-hue/analog-front-end-lab/tree/main/projects/sensor-signal-classifier" rel="noopener noreferrer" target="_blank">Code on GitHub</a></li>
+  <li><a class="button" download="" href="downloads/Matthew_Li_Sensor_Signal_Classifier.zip">Download project</a></li>
+</ul>
+
+<h2>Signals and features</h2>
+
+<p>The dataset has 1,600 records from 40 simulated devices. Each record contains 512 samples at 8 ksample/s, quantized as a 12-bit ADC with a 3.3 V reference. Device gain and bias vary, along with each window’s amplitude, frequency, phase, and noise.</p>
+
+<figure class="project-figure"><img alt="A normal sine-like record, a hard-limited record, a record with a held-value dropout, and a record with high-frequency interference" height="640" src="images/sensor-ml-examples.svg" width="880"/><figcaption>The first held-out example from each class. Clipping is an amplifier-like limit around bias; dropout holds an ADC code for a contiguous segment.</figcaption></figure>
+
+<p>I extract 15 features, including RMS, crest factor, flat-segment length, dominant frequency, spectral entropy, and high-frequency energy. The classifier receives waveform features rather than device IDs or class labels.</p>
+
+<h2>Evaluation</h2>
+
+<p>Training, validation, and test sets contain 24, 8, and 8 separate devices: 960, 320, and 320 records. Keeping devices apart prevents windows from the same simulated source from appearing in both training and testing.</p>
+
+<p>Feature scaling is fitted only on training data. Model selection uses validation macro F1, with a predefined tie-break favoring logistic regression. The test set stays separate from that choice.</p>
+
+<div class="table-wrapper" role="region" aria-label="Classifier results" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Validation F1</th><th scope="col">Test accuracy</th><th scope="col">Test F1</th></tr></thead><tbody>
+<tr><td>Dummy</td><td>10.00%</td><td>25.00%</td><td>10.00%</td></tr>
+<tr><td>EE rules</td><td>89.19%</td><td>86.25%</td><td>85.87%</td></tr>
+<tr><td>Logistic regression</td><td>100.00%</td><td>99.69%</td><td>99.69%</td></tr>
+<tr><td>Random forest</td><td>100.00%</td><td>100.00%</td><td>100.00%</td></tr>
+</tbody></table></div>
+
+<p>Both learned models tie on validation, so logistic regression is selected. Its held-out result is 319 correct predictions out of 320. The forest’s higher test score does not change the selection.</p>
+
+<figure class="project-figure"><img alt="Held-out confusion matrix: all normal, clipped, and dropout records are correct; one interference record is classified as normal" height="550" loading="lazy" src="images/sensor-ml-confusion.svg" width="720"/><figcaption>Confusion matrix for the selected logistic-regression model. These scores describe generated data under the nominal 20–40 dB noise range.</figcaption></figure>
+
+<h2>Where it breaks</h2>
+
+<p>At a much noisier 5 dB condition, the selected model falls to 36.6% accuracy and 27.7% macro F1. The fixed-rule baseline does better, reaching 70.6% accuracy and 62.3% macro F1.</p>
+
+<figure class="project-figure"><img alt="Logistic-regression macro F1 falls sharply below the training noise range, while fixed rules perform better at low SNR" height="480" loading="lazy" src="images/sensor-ml-noise_sweep.svg" width="880"/><figcaption>Frozen models tested on the held-out devices at different noise levels. The plotted metric is macro F1; records are paired across noise conditions.</figcaption></figure>
+
+<p>I kept that failure in the report. High accuracy under the generator’s original conditions does not establish reliable fault detection on real sensors. A more practical version would need noisy training examples, mixed faults, and measured recordings.</p>
+
+<p class="project-links"><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/5801f0550999b00ca7c417490fcc8ce3fed54813/results/reproduction.md" rel="noopener noreferrer" target="_blank">View the December classifier rerun</a></p>
+
+<h2>Verification and use</h2>
+
+<p>The 16 tests cover reproducible signals, ADC quantization, feature behavior, device separation, class balance, training-only scaling, and classifier output. The saved model also passes inference checks on the four included example records.</p>
+
+<pre><code>python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python sensor_ml.py train --out results
+python sensor_ml.py predict --input examples/normal.csv</code></pre>
+
+<p>The project includes its generator, features, split IDs, per-record predictions, noise sweep, and training/inference commands. The download includes the fitted model snapshot; training can regenerate it.</p>
+
+<p><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/main/projects/sensor-signal-classifier/results/report.md" rel="noopener noreferrer" target="_blank">Results report</a> · <a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/main/projects/sensor-signal-classifier/results/metrics.json" rel="noopener noreferrer" target="_blank">Parameters and per-class metrics</a></p>
+
+<p class="tools">Python · NumPy · scikit-learn · Signal processing · Model evaluation</p>
+
+<ul class="actions">
+  <li><a class="button" href="index.html#portfolio">Back to Portfolio</a></li>
+</ul>
+
+  </section>
+  </main>
+</body>
+</html>

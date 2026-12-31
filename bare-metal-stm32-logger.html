@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bare-Metal STM32 Sensor Logger | Matthew Li</title>
+  <meta name="description" content="Register-level C firmware for the STM32F401RE: timer-triggered ADC, circular DMA, UART queues and CRC-protected telemetry, with host tests and synthetic replay.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bare-Metal STM32 Sensor Logger | Matthew Li">
+  <meta property="og:description" content="Register-level C firmware for the STM32F401RE: timer-triggered ADC, circular DMA, UART queues and CRC-protected telemetry, with host tests and synthetic replay.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>Embedded firmware</p>
+       <p>Embedded C&nbsp;· STM32&nbsp;· DMA / UART</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">Bare-Metal STM32 Sensor Logger</h1>
+    <p>Register-level C firmware for a NUCLEO-F401RE. A timer starts each two-channel ADC scan, DMA moves the readings into memory, and the main loop filters and sends them over USB serial. The project includes its own startup code and linker script.</p>
+
+<p class="project-status">Prototype · 16 host tests passed · 14 CRC-valid UART frames in Renode</p>
+
+<ul class="actions">
+  <li><a class="button" href="https://github.com/limatthew01-hue/analog-front-end-lab/tree/main/projects/bare-metal-stm32-logger" rel="noopener noreferrer" target="_blank">Code on GitHub</a></li>
+  <li><a class="button" download="" href="downloads/Matthew_Li_Bare_Metal_STM32_Logger.zip">Download project</a></li>
+</ul>
+
+<h2>From ADC to serial record</h2>
+
+<p>TIM2 triggers ADC1 at a nominal 100 Hz. Each scan samples PA0 and PA1. DMA2 uses a circular four-halfword buffer, with half-transfer and transfer-complete interrupts publishing complete pairs into a bounded queue.</p>
+
+<p>The main loop maintains a 16-sample moving average and reports at 10 Hz by default. USART2 uses separate receive and transmit queues, so the application does not wait for every serial byte. Each 22-byte record contains a sequence number, timestamp, averaged ADC codes, reference voltage, error count, fault flags and CRC.</p>
+
+<div class="table-wrapper" role="region" aria-label="Firmware implementation" tabindex="0"><table>
+<thead><tr><th scope="col">Part</th><th scope="col">Implementation</th></tr></thead>
+<tbody><tr><td>Target</td><td>STM32F401RE, Cortex-M4; internal 16 MHz clock</td></tr>
+<tr><td>Acquisition</td><td>Two 12-bit ADC channels; nominal 100 Hz scan</td></tr>
+<tr><td>Transfer</td><td>DMA2 stream 0, channel 0; circular buffer</td></tr>
+<tr><td>Serial</td><td>USART2, 115200 8N1, via ST-LINK virtual COM</td></tr>
+<tr><td>Protocol</td><td>22-byte binary frame; CRC-16/CCITT-FALSE</td></tr>
+<tr><td>Recorded build</td><td>2,748-byte flash image; 768 bytes static RAM; 4 KiB reserved stack</td></tr></tbody>
+</table></div>
+
+<h2>Failure handling</h2>
+
+<p>DMA errors, ADC overruns and a DMA interrupt serviced too late stop acquisition and latch a fault. Queue overflow and UART errors are counted. If samples stop arriving for more than 50 ms, telemetry marks the readings as stale. The parser checks CRC, recovers after a damaged or truncated frame, and discards a partial command after a timeout.</p>
+
+<p>Commands can change the report period and measured reference voltage or request status. They validate their arguments and return an acknowledgement. Faults clear on reset; a serial command cannot silently restart failed acquisition.</p>
+
+<h2>Software checks</h2>
+
+<p>Ten C test scenarios cover queue limits and wraparound, CRC corruption, parser recovery, timing rollover, averaging, command boundaries and fault counters. Six Python tests check the host decoder, including an identical C/Python golden frame. Both decoders reject every single-bit corruption of that frame.</p>
+
+<figure class="project-figure">
+<img alt="Synthetic voltage inputs compared with the same portable C application’s decoded, filtered serial records; the moving average delays the step and sine" height="620" loading="lazy" src="images/stm32-logger-replay.svg" width="900"/>
+<figcaption>Synthetic replay, not a hardware measurement. The actual portable C application processes 500 ADC pairs and emits 50 records. An independent Python calculation checks every average and CRC.</figcaption>
+</figure>
+
+<p>The target firmware also builds with GNU Arm Embedded GCC 13.2.1. Its vector table, initial stack pointer and memory sections were checked, and the ELF has no unresolved symbols. The release build remains available with its toolchain and memory map.</p>
+
+<h2 id="virtual-uart">Virtual UART test</h2>
+
+<p>Renode 1.17.1 booted the unmodified Cortex-M4 firmware ELF and captured <strong>14 CRC-valid USART2 frames</strong>: nine telemetry frames and five command responses. Valid commands updated the reference voltage and the report interval. The firmware also rejected an out-of-range reference and an unknown command and ignored a bad-CRC request.</p>
+
+<p>The virtual ADC register stub supplies no conversions, so the capture contains stale/empty flags. ADC trigger timing, DMA acquisition and electrical serial behavior still need physical testing.</p>
+
+<pre><code>make all
+python3 scripts/verify_virtual_uart.py</code></pre>
+
+<p class="project-links"><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/5801f0550999b00ca7c417490fcc8ce3fed54813/projects/bare-metal-stm32-logger/results/virtual-uart.json" rel="noopener noreferrer" target="_blank">Download the virtual UART capture and decoded checks</a></p>
+
+<h2>Try the replay</h2>
+
+<p>The README includes dependencies and setup. With native GCC, GNU Make and the Python requirements installed:</p>
+
+<pre><code>make test
+make replay
+python host/logger.py --replay results/telemetry.hex --out build/replay.csv</code></pre>
+
+<p>With GNU Arm Embedded GCC installed, <code>make all</code> builds the MCU image. The download includes the source, tests, host capture utility and an unflashed prototype HEX. Programming and wiring instructions are in the README.</p>
+
+<h2>Hardware pairing</h2>
+
+<p>The <a href="custom-sensor-pcb.html">custom sensor interface PCB</a> halves and filters the two external inputs before they reach A0 and A1. The next step is to flash a physical Nucleo, verify the sample timing, compare readings with a DMM, and test serial capture and injected faults on the bench.</p>
+
+<p class="project-links">References: <a href="https://www.st.com/resource/en/reference_manual/rm0368-stm32f401xbc-and-stm32f401xde-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">STM32F401 reference manual</a> · <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">Nucleo board manual</a></p>
+
+  </section>
+  </main>
+</body>
+</html>

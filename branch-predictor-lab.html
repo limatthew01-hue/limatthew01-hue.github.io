@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branch Predictor Lab | Matthew Li</title>
+  <meta name="description" content="Four branch predictors evaluated in parallel on a Zybo Z7-20 using synthetic traces and a Python reference model.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Branch Predictor Lab | Matthew Li">
+  <meta property="og:description" content="Four branch predictors evaluated in parallel on a Zybo Z7-20 using synthetic traces and a Python reference model.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>Computer architecture</p>
+       <p>Verilog&nbsp;· Python&nbsp;· gshare&nbsp;· BRAM</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">Branch Predictor Lab</h1>
+    <p>I built four branch predictors in Verilog and ran them in parallel on the Zybo Z7-20. Each clock, they see the same branch. Across 12 hardware configurations, both the miss counts and the CRC-32 signatures matched my Python reference.</p>
+
+<div class="run-links">
+  <p>48/48 checks across three reloads · 1,187 LUTs · 898 flip-flops · 148.61 MHz post-route Fmax</p>
+  <p><a href="https://github.com/limatthew01-hue/branch-predictor-lab" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://github.com/limatthew01-hue/branch-predictor-lab/blob/b9d8197fae161283ba1a14ef3a30fc3db54b7e91/results/hardware_validation.json" target="_blank" rel="noopener noreferrer">Log for one reload</a> · <a href="https://github.com/limatthew01-hue/branch-predictor-lab/blob/b9d8197fae161283ba1a14ef3a30fc3db54b7e91/results/openxc7_build_summary.json" target="_blank" rel="noopener noreferrer">Timing and resources</a> · <a href="fpga-digital-design.html#results">All five designs</a></p>
+  </div>
+
+<h2 id="comparison">When does history help?</h2>
+<p>On a correlated trace, 64-entry gshare got 73.91% right versus 50.47% for a two-bit predictor. Gshare missed 1,002 of 3,840 scored branches. The two-bit predictor missed 1,902. That puts their miss rates at 26.09% and 49.53%, respectively. Switch to the random trace and the advantage disappears.</p>
+
+<figure class="data-view">
+    <div class="case-selector" hidden><label for="workload">Select a trace</label>
+      <span class="case-select"><select id="workload"><option value="0">Correlated</option><option value="1">Random</option><option value="2">Loop</option><option value="3">Alternating</option><option value="4">Aliasing</option></select></span>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div data-series="0"><p class="case-note">Correlated trace · 1,002 gshare misses and 1,902 two-bit misses</p>
+        <div class="series"><div class="bar-row"><span>Static NT</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:52.60416666666667%"></i></div>
+    <span>52.60%</span></div><div class="bar-row"><span>One-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:51.45833333333334%"></i></div>
+    <span>51.46%</span></div><div class="bar-row"><span>Two-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:50.46874999999999%"></i></div>
+    <span>50.47%</span></div><div class="bar-row best"><span>Gshare</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:73.90625%"></i></div>
+    <span>73.91%</span></div></div></div>
+<div data-series="1" hidden><p class="case-note">Random trace · 1,975 gshare misses and 1,918 two-bit misses</p>
+        <div class="series"><div class="bar-row"><span>Static NT</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:51.06770833333334%"></i></div>
+    <span>51.07%</span></div><div class="bar-row best"><span>One-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:51.197916666666664%"></i></div>
+    <span>51.20%</span></div><div class="bar-row"><span>Two-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:50.05208333333333%"></i></div>
+    <span>50.05%</span></div><div class="bar-row"><span>Gshare</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:48.567708333333336%"></i></div>
+    <span>48.57%</span></div></div></div>
+<div data-series="2" hidden><p class="case-note">Loop trace · 120 gshare misses and 120 two-bit misses</p>
+        <div class="series"><div class="bar-row"><span>Static NT</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:3.125%"></i></div>
+    <span>3.13%</span></div><div class="bar-row"><span>One-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:93.75%"></i></div>
+    <span>93.75%</span></div><div class="bar-row best"><span>Two-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:96.875%"></i></div>
+    <span>96.88%</span></div><div class="bar-row best"><span>Gshare</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:96.875%"></i></div>
+    <span>96.88%</span></div></div></div>
+<div data-series="3" hidden><p class="case-note">Alternating trace · 0 gshare misses and 1,920 two-bit misses</p>
+        <div class="series"><div class="bar-row"><span>Static NT</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:50%"></i></div>
+    <span>50.00%</span></div><div class="bar-row"><span>One-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:0%"></i></div>
+    <span>0.00%</span></div><div class="bar-row"><span>Two-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:50%"></i></div>
+    <span>50.00%</span></div><div class="bar-row best"><span>Gshare</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:100%"></i></div>
+    <span>100.00%</span></div></div></div>
+<div data-series="4" hidden><p class="case-note">Aliasing trace · 0 gshare misses and 0 two-bit misses</p>
+        <div class="series"><div class="bar-row"><span>Static NT</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:50%"></i></div>
+    <span>50.00%</span></div><div class="bar-row best"><span>One-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:100%"></i></div>
+    <span>100.00%</span></div><div class="bar-row best"><span>Two-bit</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:100%"></i></div>
+    <span>100.00%</span></div><div class="bar-row best"><span>Gshare</span>
+    <div aria-hidden="true" class="plot-bar"><i style="left:0%;width:100%"></i></div>
+    <span>100.00%</span></div></div></div>
+    </div>
+    <figcaption>Prediction accuracy with 64 entries and 3,840 scored branches per trace. Each bar runs from 0 to 100%. Static NT always predicts “not taken.” <a href="results/hardware_benchmark.csv" download>Download the hardware results</a></figcaption>
+  </figure>
+
+<h2>How the FPGA test works</h2>
+<p>I uploaded synthetic branch events through JTAG and stored them in block RAM. The evaluator processed 124.2–125.1 million branches per second. Its checksum covers the sequence of predictions, so two runs with the same number of mistakes can still give different signatures.</p>
+<p>This is a standalone evaluator. The throughput measures trace playback inside the FPGA. CPU performance, speculative execution and the BOOM research I do at UNH are separate questions.</p>
+<p><a href="https://github.com/limatthew01-hue/branch-predictor-lab/archive/refs/heads/main.zip">Download source</a> · <a href="https://github.com/limatthew01-hue/branch-predictor-lab/blob/b9d8197fae161283ba1a14ef3a30fc3db54b7e91/results/hardware_benchmark.csv">Original FPGA benchmark</a></p>
+
+<h2>The 144-branch baseline</h2>
+
+<p>The original trace has 144 branch events: twelve passes through an eight-iteration loop, interleaved with a second branch whose outcome changes. Each predictor starts fresh. The table has 16 entries, and the baseline includes cold-start behavior.</p>
+
+<div class="table-wrapper" role="region" aria-label="Branch predictor accuracy" tabindex="0"><table>
+<thead><tr><th scope="col">Predictor</th><th scope="col">Accuracy</th><th scope="col">Misses</th><th scope="col">Logical state</th></tr></thead>
+<tbody>
+<tr><td>Static not taken</td><td>25.00%</td><td>108</td><td>0 bits</td></tr>
+<tr><td>One-bit BHT</td><td>57.64%</td><td>61</td><td>16 bits</td></tr>
+<tr><td>Two-bit BHT</td><td>65.97%</td><td>49</td><td>32 bits</td></tr>
+<tr><td>Gshare</td><td>73.61%</td><td>38</td><td>36 bits</td></tr>
+</tbody>
+</table></div>
+
+<p>The one-bit table remembers the last outcome. The two-bit table needs two contrary outcomes to move from a strongly held prediction to the opposite prediction. Gshare also uses recent global branch history when selecting a counter.</p>
+
+<h2>Different patterns, different results</h2>
+
+<p>The original Python sweep covered four predictors, five workloads and four table sizes, for 80 cases. Each workload has 4,096 events; the first 256 train the predictor without contributing to its score. The random seed is fixed at 7.</p>
+
+<figure class="project-figure">
+<img alt="At 64 entries, gshare learns the alternating pattern while all predictors stay near chance on the random control" height="520" loading="lazy" src="images/branch-predictor-accuracy.svg" width="880"/>
+<figcaption>64-entry comparison. Each cell scores 3,840 synthetic branch events after warm-up.</figcaption>
+</figure>
+
+<p>Gshare reaches 100% on the alternating case and 73.91% on correlated branch pairs. The random control tells a different story: every model remains near 50%, with gshare at 48.57% for this sample. Extra history helps when the trace contains a pattern it can learn.</p>
+
+<h2>Table aliasing</h2>
+
+<p>In this case, branches at addresses <code>0x1000</code> and <code>0x1040</code> have opposite fixed outcomes. They share a BHT index with 4 or 16 entries. With 64 or 256 entries, the addresses separate and the one-bit and two-bit tables can retain both outcomes.</p>
+
+<figure class="project-figure">
+<img alt="Accuracy improves when the one-bit and two-bit tables grow enough to stop the two opposing branches from sharing an index" height="480" loading="lazy" src="images/branch-predictor-aliasing.svg" width="880"/>
+<figcaption>The table-size sweep isolates interference between untagged entries.</figcaption>
+</figure>
+
+<h2>Verification and scope</h2>
+
+<p>The 19 Python tests cover saturating-counter transitions, aliasing, gshare’s pre-update history index, history masking, warm-up scoring, trace parsing, and the exact miss counts in the original example.</p>
+
+<p>All predictors see each actual outcome immediately after making a prediction. This isolates direction-prediction behavior. A processor adds speculative history, update delays, branch targets, caches, and recovery timing. The Python model scores direction predictions independently of hardware timing.</p>
+
+<p>The comparison uses equal table entry counts. The logical bit counts above show that the storage budgets differ. PCs are four-byte aligned, so compressed RISC-V instruction addresses are outside this lab’s indexing convention.</p>
+
+<p>The report also shows an illustrative five-cycle penalty per miss. That is a miss-count calculation, without enough information to claim program runtime, CPI, or speedup.</p>
+
+<p class="project-links"><a href="https://github.com/limatthew01-hue/branch-predictor-lab/blob/724e5cdcac18f2f52d745e37c044e58379835d68/results/reproduction.md" rel="noopener noreferrer" target="_blank">View the December benchmark rerun</a></p>
+
+<h2>Reproduce the experiment</h2>
+
+<pre><code>python src/generate_trace.py
+python src/benchmark.py --out results
+python src/benchmark.py --suite --out results/suite
+python -m unittest discover -s tests -v</code></pre>
+
+<p>Setup and CSV input instructions are in the <a href="https://github.com/limatthew01-hue/branch-predictor-lab#readme" rel="noopener noreferrer" target="_blank">README</a>. The repository includes the generated reports, charts, trace fingerprints, and CSV results.</p>
+
+<p><a href="https://github.com/limatthew01-hue/branch-predictor-lab/blob/main/results/suite/report.md" rel="noopener noreferrer" target="_blank">Full sweep report</a> · <a href="https://github.com/limatthew01-hue/branch-predictor-lab/blob/main/results/suite/summary.csv" rel="noopener noreferrer" target="_blank">Result data</a> · <a href="https://github.com/limatthew01-hue/branch-predictor-lab/tree/73e0e53a62a8d7e0217d2cced30d3d782999aeb9" rel="noopener noreferrer" target="_blank">Original Python experiment</a></p>
+
+<p class="tools">Verilog · Icarus Verilog · Python · Computer architecture · Trace analysis</p>
+
+<ul class="actions">
+  <li><a class="button" href="index.html#portfolio">Back to Portfolio</a></li>
+</ul>
+
+  </section>
+  </main>
+</body>
+</html>

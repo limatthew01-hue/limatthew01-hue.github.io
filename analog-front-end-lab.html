@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analog Front-End Lab | Matthew Li</title>
+  <meta name="description" content="A simulated 3.3 V sensor-input filter and 12-bit ADC, verified against ngspice, with waveform, quantization, and component-tolerance results.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Analog Front-End Lab | Matthew Li">
+  <meta property="og:description" content="A simulated 3.3 V sensor-input filter and 12-bit ADC, verified against ngspice, with waveform, quantization, and component-tolerance results.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>Analog simulation</p>
+       <p>ngspice&nbsp;· Python&nbsp;· Circuit analysis</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">Analog Front-End Lab</h1>
+    <p>A low-voltage sensor-input simulation built around a 10 kΩ / 10 nF RC filter and an ideal 12-bit ADC. I used Python and ngspice to check the filter, then looked at component variation, headroom, and quantization.</p>
+
+<p class="project-status">Completed simulation study · Python and ngspice 44.2 rerun · 19 tests passed</p>
+
+<ul class="actions">
+  <li><a class="button" href="https://github.com/limatthew01-hue/analog-front-end-lab" rel="noopener noreferrer" target="_blank">Code on GitHub</a></li>
+  <li><a class="button" href="https://github.com/limatthew01-hue/analog-front-end-lab/archive/refs/heads/main.zip">Download source</a></li>
+</ul>
+
+<h2>Input and circuit</h2>
+
+<p>The input is a 100 mV-peak signal at 100 Hz, plus a separate 40 mV-peak interference tone at 20 kHz. Both sit on a 1.65 V bias. The ADC uses a 3.3 V reference and samples at 200 ksample/s.</p>
+
+<figure class="project-figure">
+<img alt="A biased voltage source drives a 10 kilo-ohm resistor; a 10 nanofarad capacitor shunts the output to ground before an ideal high-impedance ADC" height="300" loading="lazy" src="images/analog-front-end-circuit.svg" width="1000"/>
+<figcaption>The model uses ideal sources and an unloaded RC network ahead of the ADC.</figcaption>
+</figure>
+
+<h2>Frequency response</h2>
+
+<p>The nominal cutoff, calculated as <code>1 / (2πRC)</code>, is 1,591.549 Hz. The filter keeps the 100 Hz signal close to its input amplitude while reducing the 20 kHz tone.</p>
+
+<div class="table-wrapper" role="region" aria-label="Filter and ADC simulation results" tabindex="0"><table>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Simulation result</th></tr></thead>
+<tbody>
+<tr><td>Gain at 100 Hz</td><td>0.998032 V/V</td></tr>
+<tr><td>Gain at 20 kHz</td><td>0.079327 V/V</td></tr>
+<tr><td>Signal/interference ratio</td><td>7.959 dB before filtering → 29.953 dB after</td></tr>
+<tr><td>Output voltage range</td><td>1.5470–1.7530 V</td></tr>
+<tr><td>Ideal ADC clipping</td><td>0 of 6,000 samples</td></tr>
+</tbody>
+</table></div>
+
+<figure class="project-figure">
+<img alt="Magnitude and phase follow a single-pole RC low-pass response, with ngspice points agreeing with the analytical calculation" height="520" loading="lazy" src="images/analog-frequency-response.svg" width="880"/>
+<figcaption>Green: RC equation. Open markers: independent ngspice AC analysis. The dashed line marks the nominal cutoff.</figcaption>
+</figure>
+
+<p>The 401-point AC check agrees to numerical precision. The ngspice transient result differs from the analytical waveform by at most 1.27 µV after the measurement start, below the 10 µV test threshold.</p>
+
+<h2>ADC quantization</h2>
+
+<p>A 3.3 V, 12-bit converter has 4,096 bins, each 805.664 µV wide. The model maps the filter output to a code and reconstructs the voltage at that bin’s center. Tests check that nonclipped reconstruction error stays within half an LSB.</p>
+
+<figure class="project-figure">
+<img alt="The RC output follows the 100 Hz signal with less 20 kHz interference; ideal ADC reconstruction errors stay within half an LSB" height="550" loading="lazy" src="images/analog-waveforms.svg" width="880"/>
+<figcaption>Waveforms after the first 10 ms. The lower plot shows quantization error, with ±½ LSB bounds.</figcaption>
+</figure>
+
+<p>For this input, the ADC reconstruction error is 230.615 µV RMS. The reported signal/interference improvement applies to the two specified tones; it is not a broadband SNR or ENOB measurement.</p>
+
+<h2>Component tolerance</h2>
+
+<p>I sampled 10,000 component sets using independent uniform R ±1% and C ±5% variation, with seed 7. The 5th–95th cutoff percentiles are 1,521.85–1,666.93 Hz. The deterministic worst-case corners are 1,500.75–1,692.24 Hz.</p>
+
+<figure class="project-figure">
+<img alt="A simulated cutoff distribution is bounded by component-tolerance corners at approximately 1501 and 1692 Hz" height="480" loading="lazy" src="images/analog-tolerances.svg" width="880"/>
+<figcaption>These are results of the assumed tolerance distribution, rather than measurements of manufactured components.</figcaption>
+</figure>
+
+<h2>Verification and scope</h2>
+
+<p>The 19 tests cover the cutoff gain and phase, DC behavior, high-frequency roll-off, finite resistive loading, the RC differential equation, ADC bins, tolerance corners, and time-domain versus frequency-domain tone ratios.</p>
+
+<p>This study covers an ideal RC network and ADC quantization. A hardware version still needs a selected ADC, bias/reference circuitry, acquisition and loading analysis, and physical measurements.</p>
+
+<p class="project-links"><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/5801f0550999b00ca7c417490fcc8ce3fed54813/results/reproduction.md" rel="noopener noreferrer" target="_blank">View the ngspice 44.2 and Python rerun</a></p>
+
+<h2>Reproduce the results</h2>
+
+<pre><code>python -m unittest discover -s tests -v
+python src/front_end.py --out results --spice</code></pre>
+
+<p>Install the Python requirements and ngspice as described in the <a href="https://github.com/limatthew01-hue/analog-front-end-lab#readme" rel="noopener noreferrer" target="_blank">README</a>. The repository includes the circuit netlists, all simulated ADC samples, tolerance data, and generated reports.</p>
+
+<p><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/main/results/report.md" rel="noopener noreferrer" target="_blank">Full report</a> · <a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/main/results/metrics.json" rel="noopener noreferrer" target="_blank">Configuration and exact results</a> · <a href="https://github.com/limatthew01-hue/analog-front-end-lab/tree/bc7977894278408dbb7ff486207b852f26d4dedb" rel="noopener noreferrer" target="_blank">Version used for these results</a></p>
+
+<p class="tools">Python · NumPy · Matplotlib · ngspice · Circuit analysis</p>
+
+<ul class="actions">
+  <li><a class="button" href="index.html#portfolio">Back to Portfolio</a></li>
+</ul>
+
+  </section>
+  </main>
+</body>
+</html>

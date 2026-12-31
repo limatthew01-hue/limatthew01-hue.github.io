@@ -1,0 +1,383 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INT8 Sensor Fusion Accelerator | Matthew Li</title>
+  <meta name="description" content="A four-DSP Verilog accelerator for FusionNet, verified on a Zybo Z7-20 with synthetic optical, LiDAR and RF vectors.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="INT8 Sensor Fusion Accelerator | Matthew Li">
+  <meta property="og:description" content="A four-DSP Verilog accelerator for FusionNet, verified on a Zybo Z7-20 with synthetic optical, LiDAR and RF vectors.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>FPGA acceleration</p>
+       <p>INT8&nbsp;· Verilog&nbsp;· DSP48E1&nbsp;· Python</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">INT8 Sensor Fusion Accelerator</h1>
+    <p>I wanted to know whether a small FPGA could combine three sensor inputs in less than 500 µs. On the Zybo Z7-20, the accelerator finished one inference in <strong>11,937 cycles, about 95.35 µs</strong>, using four DSP slices.</p>
+
+<div class="run-links">
+  <p>63/63 checks across three reloads · 1,506 LUTs · 991 flip-flops · 144.86 MHz post-route Fmax</p>
+  <p><a href="https://github.com/limatthew01-hue/edge-ai-fpga-accelerator" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://github.com/limatthew01-hue/edge-ai-fpga-accelerator/blob/05fc40a3d7a1e1465fd5b4e53f7a9c5494d9188c/results/hardware_validation.json" target="_blank" rel="noopener noreferrer">Log for one reload</a> · <a href="https://github.com/limatthew01-hue/edge-ai-fpga-accelerator/blob/05fc40a3d7a1e1465fd5b4e53f7a9c5494d9188c/results/openxc7_build_summary.json" target="_blank" rel="noopener noreferrer">Timing and resources</a> · <a href="fpga-digital-design.html#results">All five designs</a></p>
+  </div>
+
+<h2>What I built and tested</h2>
+<p>I specified FusionNet’s three branches and latency target. I used AI assistance to implement the Verilog, export the quantized model and automate the checks. I compared the FPGA results with a Python reference using synthetic optical, LiDAR and RF vectors sent over JTAG. The timing covers the compute core only. It excludes data transfer and sensor acquisition.</p>
+
+<figure class="project-figure circuit-figure">
+  <img src="images/fusionnet.svg" width="720" height="480" alt="The optical branch contributes 64 features, LiDAR contributes 32 and RF contributes 32. A shared classifier returns eight scores.">
+  <figcaption>The three branches process 64, 32 and 16 input values respectively. Their outputs form one 128-element vector. Four parallel multiply-accumulate lanes reuse 34,048 INT8 weights stored in block RAM.</figcaption>
+</figure>
+
+<h2>How the design met timing</h2>
+<p>My first build missed the 125 MHz target. It had to increment a counter and decide whether a layer was done in the same cycle. A down-counter and a registered <a href="https://github.com/limatthew01-hue/edge-ai-fpga-accelerator/blob/05fc40a3d7a1e1465fd5b4e53f7a9c5494d9188c/rtl/edge_ai_core.v#L270-L295">last-output flag</a> shortened that path. The post-route frequency estimate rose from 115.19 to 144.86 MHz without adding inference cycles.</p>
+<p>I ran the hardware at the board’s nominal 125 MHz. The recorded run measured 125.1913 MHz, which gives 95.35 µs for 11,937 cycles. That leaves about 405 µs of the compute budget.</p>
+
+<h2 id="outputs">What changes when an input goes missing?</h2>
+<p>For class 0, removing the optical input lowered the winning score from 42 to 26. Removing LiDAR instead lowered it to 37. All three cases still picked class 0. You can inspect the eight output scores for each recorded test below.</p>
+<figure class="data-view">
+    <div class="case-selector" hidden><label for="fusion-case">Test input</label>
+      <span class="case-select"><select id="fusion-case"><option value="0">All inputs · Class 0</option><option value="1">All inputs · Class 1</option><option value="2">All inputs · Class 2</option><option value="3">All inputs · Class 3</option><option value="4">All inputs · Class 4</option><option value="5">All inputs · Class 5</option><option value="6">All inputs · Class 6</option><option value="7">All inputs · Class 7</option><option value="8">No optical input · Class 0</option><option value="9">No optical input · Class 1</option><option value="10">No optical input · Class 2</option><option value="11">No optical input · Class 3</option><option value="12">No LiDAR input · Class 0</option><option value="13">No LiDAR input · Class 1</option><option value="14">No LiDAR input · Class 2</option><option value="15">No LiDAR input · Class 3</option></select></span>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div data-series="0"><p class="case-note">All inputs · Class 0 won with a score of 42. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row best"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:33.6%"></i></div>
+    <span>42</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:37.2%;width:12.8%"></i></div>
+    <span>-16</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:37.2%;width:12.8%"></i></div>
+    <span>-16</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0%"></i></div>
+    <span>0</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:25.2%;width:24.8%"></i></div>
+    <span>-31</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:4%"></i></div>
+    <span>5</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:15.200000000000001%"></i></div>
+    <span>19</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:26%;width:24%"></i></div>
+    <span>-30</span></div></div></div>
+<div data-series="1" hidden><p class="case-note">All inputs · Class 1 won with a score of 54. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:34%;width:16%"></i></div>
+    <span>-20</span></div><div class="bar-row best"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:43.2%"></i></div>
+    <span>54</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:4.800000000000001%"></i></div>
+    <span>6</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:42%;width:8%"></i></div>
+    <span>-10</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:24.4%;width:25.6%"></i></div>
+    <span>-32</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:45.2%;width:4.800000000000001%"></i></div>
+    <span>-6</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:1.6%"></i></div>
+    <span>2</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:46.8%;width:3.2%"></i></div>
+    <span>-4</span></div></div></div>
+<div data-series="2" hidden><p class="case-note">All inputs · Class 2 won with a score of 49. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:29.2%;width:20.8%"></i></div>
+    <span>-26</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:1.6%"></i></div>
+    <span>2</span></div><div class="bar-row best"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:39.2%"></i></div>
+    <span>49</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:4.800000000000001%"></i></div>
+    <span>6</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:34.8%;width:15.200000000000001%"></i></div>
+    <span>-19</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0%"></i></div>
+    <span>0</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:39.6%;width:10.4%"></i></div>
+    <span>-13</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:42%;width:8%"></i></div>
+    <span>-10</span></div></div></div>
+<div data-series="3" hidden><p class="case-note">All inputs · Class 3 won with a score of 50. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:9.600000000000001%"></i></div>
+    <span>12</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:33.2%;width:16.8%"></i></div>
+    <span>-21</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:8.8%"></i></div>
+    <span>11</span></div><div class="bar-row best"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:40%"></i></div>
+    <span>50</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:34.8%;width:15.200000000000001%"></i></div>
+    <span>-19</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:37.2%;width:12.8%"></i></div>
+    <span>-16</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:33.2%;width:16.8%"></i></div>
+    <span>-21</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0%"></i></div>
+    <span>0</span></div></div></div>
+<div data-series="4" hidden><p class="case-note">All inputs · Class 4 won with a score of 56. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:34.8%;width:15.200000000000001%"></i></div>
+    <span>-19</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:20.4%;width:29.6%"></i></div>
+    <span>-37</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:38.8%;width:11.200000000000001%"></i></div>
+    <span>-14</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:48.4%;width:1.6%"></i></div>
+    <span>-2</span></div><div class="bar-row best"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:44.800000000000004%"></i></div>
+    <span>56</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:3.2%"></i></div>
+    <span>4</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:39.6%;width:10.4%"></i></div>
+    <span>-13</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0.8%"></i></div>
+    <span>1</span></div></div></div>
+<div data-series="5" hidden><p class="case-note">All inputs · Class 5 won with a score of 45. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:37.2%;width:12.8%"></i></div>
+    <span>-16</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:30.799999999999997%;width:19.200000000000003%"></i></div>
+    <span>-24</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:2.4000000000000004%"></i></div>
+    <span>3</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:10%;width:40%"></i></div>
+    <span>-50</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:46%;width:4%"></i></div>
+    <span>-5</span></div><div class="bar-row best"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:36%"></i></div>
+    <span>45</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:39.6%;width:10.4%"></i></div>
+    <span>-13</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:47.6%;width:2.4000000000000004%"></i></div>
+    <span>-3</span></div></div></div>
+<div data-series="6" hidden><p class="case-note">All inputs · Class 6 won with a score of 45. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:2.4000000000000004%"></i></div>
+    <span>3</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:49.2%;width:0.8%"></i></div>
+    <span>-1</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:48.4%;width:1.6%"></i></div>
+    <span>-2</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:39.6%;width:10.4%"></i></div>
+    <span>-13</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:31.599999999999998%;width:18.400000000000002%"></i></div>
+    <span>-23</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:6.4%"></i></div>
+    <span>8</span></div><div class="bar-row best"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:36%"></i></div>
+    <span>45</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:20.4%;width:29.6%"></i></div>
+    <span>-37</span></div></div></div>
+<div data-series="7" hidden><p class="case-note">All inputs · Class 7 won with a score of 52. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:40.4%;width:9.600000000000001%"></i></div>
+    <span>-12</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:37.2%;width:12.8%"></i></div>
+    <span>-16</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:2.4000000000000004%"></i></div>
+    <span>3</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:15.200000000000001%"></i></div>
+    <span>19</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:7.2%"></i></div>
+    <span>9</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0.8%"></i></div>
+    <span>1</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:7.599999999999994%;width:42.400000000000006%"></i></div>
+    <span>-53</span></div><div class="bar-row best"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:41.6%"></i></div>
+    <span>52</span></div></div></div>
+<div data-series="8" hidden><p class="case-note">No optical input · Class 0 won with a score of 26. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row best"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:20.8%"></i></div>
+    <span>26</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:41.2%;width:8.8%"></i></div>
+    <span>-11</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:42.8%;width:7.2%"></i></div>
+    <span>-9</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0%"></i></div>
+    <span>0</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:34.8%;width:15.200000000000001%"></i></div>
+    <span>-19</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0.8%"></i></div>
+    <span>1</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:12%"></i></div>
+    <span>15</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:34.8%;width:15.200000000000001%"></i></div>
+    <span>-19</span></div></div></div>
+<div data-series="9" hidden><p class="case-note">No optical input · Class 1 won with a score of 30. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:38%;width:12%"></i></div>
+    <span>-15</span></div><div class="bar-row best"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:24%"></i></div>
+    <span>30</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0.8%"></i></div>
+    <span>1</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:47.6%;width:2.4000000000000004%"></i></div>
+    <span>-3</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:40.4%;width:9.600000000000001%"></i></div>
+    <span>-12</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:42.8%;width:7.2%"></i></div>
+    <span>-9</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:2.4000000000000004%"></i></div>
+    <span>3</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:49.2%;width:0.8%"></i></div>
+    <span>-1</span></div></div></div>
+<div data-series="10" hidden><p class="case-note">No optical input · Class 2 won with a score of 23. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:34.8%;width:15.200000000000001%"></i></div>
+    <span>-19</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:49.2%;width:0.8%"></i></div>
+    <span>-1</span></div><div class="bar-row best"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:18.400000000000002%"></i></div>
+    <span>23</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0.8%"></i></div>
+    <span>1</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:45.2%;width:4.800000000000001%"></i></div>
+    <span>-6</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0.8%"></i></div>
+    <span>1</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:39.6%;width:10.4%"></i></div>
+    <span>-13</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:2.4000000000000004%"></i></div>
+    <span>3</span></div></div></div>
+<div data-series="11" hidden><p class="case-note">No optical input · Class 3 won with a score of 26. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:11.200000000000001%"></i></div>
+    <span>14</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:38.8%;width:11.200000000000001%"></i></div>
+    <span>-14</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:6.4%"></i></div>
+    <span>8</span></div><div class="bar-row best"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:20.8%"></i></div>
+    <span>26</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:34.8%;width:15.200000000000001%"></i></div>
+    <span>-19</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:44.4%;width:5.6000000000000005%"></i></div>
+    <span>-7</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:42%;width:8%"></i></div>
+    <span>-10</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:43.6%;width:6.4%"></i></div>
+    <span>-8</span></div></div></div>
+<div data-series="12" hidden><p class="case-note">No LiDAR input · Class 0 won with a score of 37. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row best"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:29.6%"></i></div>
+    <span>37</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:41.2%;width:8.8%"></i></div>
+    <span>-11</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:40.4%;width:9.600000000000001%"></i></div>
+    <span>-12</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:4%"></i></div>
+    <span>5</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:23.599999999999998%;width:26.400000000000002%"></i></div>
+    <span>-33</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:1.6%"></i></div>
+    <span>2</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:12%"></i></div>
+    <span>15</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:30%;width:20%"></i></div>
+    <span>-25</span></div></div></div>
+<div data-series="13" hidden><p class="case-note">No LiDAR input · Class 1 won with a score of 41. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:38.8%;width:11.200000000000001%"></i></div>
+    <span>-14</span></div><div class="bar-row best"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:32.800000000000004%"></i></div>
+    <span>41</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:4%"></i></div>
+    <span>5</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:39.6%;width:10.4%"></i></div>
+    <span>-13</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:26%;width:24%"></i></div>
+    <span>-30</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0%"></i></div>
+    <span>0</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:6.4%"></i></div>
+    <span>8</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:44.4%;width:5.6000000000000005%"></i></div>
+    <span>-7</span></div></div></div>
+<div data-series="14" hidden><p class="case-note">No LiDAR input · Class 2 won with a score of 28. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:34%;width:16%"></i></div>
+    <span>-20</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:4%"></i></div>
+    <span>5</span></div><div class="bar-row best"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:22.400000000000002%"></i></div>
+    <span>28</span></div><div class="bar-row"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0%"></i></div>
+    <span>0</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:44.4%;width:5.6000000000000005%"></i></div>
+    <span>-7</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:46.8%;width:3.2%"></i></div>
+    <span>-4</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:44.4%;width:5.6000000000000005%"></i></div>
+    <span>-7</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:44.4%;width:5.6000000000000005%"></i></div>
+    <span>-7</span></div></div></div>
+<div data-series="15" hidden><p class="case-note">No LiDAR input · Class 3 won with a score of 30. All eight scores matched Python.</p>
+        <div class="series"><div class="bar-row"><span>Class 0</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:10.4%"></i></div>
+    <span>13</span></div><div class="bar-row"><span>Class 1</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:42.8%;width:7.2%"></i></div>
+    <span>-9</span></div><div class="bar-row"><span>Class 2</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:0%"></i></div>
+    <span>0</span></div><div class="bar-row best"><span>Class 3</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:50%;width:24%"></i></div>
+    <span>30</span></div><div class="bar-row"><span>Class 4</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:37.2%;width:12.8%"></i></div>
+    <span>-16</span></div><div class="bar-row"><span>Class 5</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:39.6%;width:10.4%"></i></div>
+    <span>-13</span></div><div class="bar-row"><span>Class 6</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:49.2%;width:0.8%"></i></div>
+    <span>-1</span></div><div class="bar-row"><span>Class 7</span>
+    <div aria-hidden="true" class="plot-bar signed"><i style="left:45.2%;width:4.800000000000001%"></i></div>
+    <span>-6</span></div></div></div>
+    </div>
+    <figcaption>These signed INT8 scores come from the FPGA. The center line marks zero. The highest score determines the output class. <a href="results/hardware_inference_benchmark.csv" download>Download all 16 test cases</a></figcaption>
+  </figure>
+<p>The 16 cases cover all eight classes with full inputs, plus four cases each with optical or LiDAR data omitted. Matching the reference checks integer arithmetic and data movement. Real sensor accuracy and end-to-end latency remain open questions.</p>
+<p class="project-links"><a href="https://github.com/limatthew01-hue/edge-ai-fpga-accelerator/blob/05fc40a3d7a1e1465fd5b4e53f7a9c5494d9188c/results/hardware_inference_benchmark.csv">Original test records</a> · <a href="https://github.com/limatthew01-hue/edge-ai-fpga-accelerator/blob/05fc40a3d7a1e1465fd5b4e53f7a9c5494d9188c/scripts/train_quant_model.py">Model export code</a></p>
+<ul class="actions"><li><a class="button" href="index.html#portfolio">Back to Portfolio</a></li></ul>
+
+  </section>
+  </main>
+</body>
+</html>

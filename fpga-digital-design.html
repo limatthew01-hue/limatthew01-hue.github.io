@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing Five Designs on the Zybo Z7-20 | Matthew Li</title>
+  <meta name="description" content="Python and OpenOCD tests on a Digilent Zybo Z7-20. All 222 checks passed over 15 reloads covering five Verilog designs.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Testing Five Designs on the Zybo Z7-20 | Matthew Li">
+  <meta property="og:description" content="Python and OpenOCD tests on a Digilent Zybo Z7-20. All 222 checks passed over 15 reloads covering five Verilog designs.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>FPGA verification</p>
+       <p>Verilog&nbsp;· openXC7&nbsp;· JTAG&nbsp;· OpenOCD</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">Testing Five Designs on the Zybo Z7-20</h1>
+    <p>I wanted to be able to change a design, reload the board and catch anything that broke. I used Python, openFPGALoader and OpenOCD to program five bitstreams and read the results over JTAG. <strong>All 222 checks passed across 15 reloads.</strong></p>
+
+<h2 id="results">What ran on the board</h2>
+<p>I ran each design three times on the same Digilent Zybo Z7-20. One pass through all five designs includes 74 checks. The motor ran against an on-chip model, and the other designs used test patterns, synthetic inputs or stored branch traces.</p>
+
+<div class="table-wrapper suite" role="region" aria-label="Board checks per reload, totals and static timing" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Design</th><th scope="col">One run</th><th scope="col">3 runs</th><th scope="col">Fmax<br>(MHz)</th></tr></thead>
+    <tbody><tr><th scope="row"><a href="#digital">Digital logic</a></th>
+    <td><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/b1287de17988d214740e5b4d43985986048a77f0/projects/zybo-z7/results/hardware_validation.json" target="_blank" rel="noopener noreferrer">16</a></td><td>48/48</td>
+    <td><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/b1287de17988d214740e5b4d43985986048a77f0/projects/zybo-z7/results/openxc7_build_summary.json" target="_blank" rel="noopener noreferrer">127.39</a></td></tr>
+<tr><th scope="row"><a href="motor-speed-controller.html">Motor controller</a></th>
+    <td><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/b1287de17988d214740e5b4d43985986048a77f0/projects/zybo-motor-controller/results/hardware_validation.json" target="_blank" rel="noopener noreferrer">11</a></td><td>33/33</td>
+    <td><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/b1287de17988d214740e5b4d43985986048a77f0/projects/zybo-motor-controller/results/openxc7_build_summary.json" target="_blank" rel="noopener noreferrer">127.16</a></td></tr>
+<tr><th scope="row"><a href="branch-predictor-lab.html">Branch predictor</a></th>
+    <td><a href="https://github.com/limatthew01-hue/branch-predictor-lab/blob/b9d8197fae161283ba1a14ef3a30fc3db54b7e91/results/hardware_validation.json" target="_blank" rel="noopener noreferrer">16</a></td><td>48/48</td>
+    <td><a href="https://github.com/limatthew01-hue/branch-predictor-lab/blob/b9d8197fae161283ba1a14ef3a30fc3db54b7e91/results/openxc7_build_summary.json" target="_blank" rel="noopener noreferrer">148.61</a></td></tr>
+<tr><th scope="row"><a href="edge-ai-fpga-accelerator.html">INT8 accelerator</a></th>
+    <td><a href="https://github.com/limatthew01-hue/edge-ai-fpga-accelerator/blob/05fc40a3d7a1e1465fd5b4e53f7a9c5494d9188c/results/hardware_validation.json" target="_blank" rel="noopener noreferrer">21</a></td><td>63/63</td>
+    <td><a href="https://github.com/limatthew01-hue/edge-ai-fpga-accelerator/blob/05fc40a3d7a1e1465fd5b4e53f7a9c5494d9188c/results/openxc7_build_summary.json" target="_blank" rel="noopener noreferrer">144.86</a></td></tr>
+<tr><th scope="row"><a href="zybo-z7-camera-isp.html">Image processor</a></th>
+    <td><a href="https://github.com/limatthew01-hue/zybo-z7-camera-isp/blob/9cfb77dd0e39adc2e74cdafd613ce5f17e5d6392/results/hardware_validation.json" target="_blank" rel="noopener noreferrer">10</a></td><td>30/30</td>
+    <td><a href="https://github.com/limatthew01-hue/zybo-z7-camera-isp/blob/9cfb77dd0e39adc2e74cdafd613ce5f17e5d6392/results/openxc7_build_summary.json" target="_blank" rel="noopener noreferrer">140.65</a></td></tr></tbody>
+    <tfoot><tr><th scope="row">Total</th><td>74</td><td>222/222</td><td></td></tr></tfoot>
+  </table>
+  </div>
+
+<p class="project-links">Select a design to read its write-up, a one-run count to see the saved log, or a frequency to see the build report. The three-run totals include repeated checks.</p>
+<p>All five designs ran at a nominal 125 MHz. Fmax is the maximum clock frequency estimated by openXC7 after routing. I used Yosys and nextpnr-xilinx to build on my Apple Silicon Mac. The repositories also contain Vivado scripts for a compatible workstation.</p>
+
+<h2>How I checked each design</h2>
+<p>I used the board’s USB cable for programming and register access. The <a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/b1287de17988d214740e5b4d43985986048a77f0/projects/zybo-z7/rtl/jtag_reg_bridge.v">64-bit JTAG bridge</a> uses a 2-FF synchronizer to bring the JTAG UPDATE signal into the 125 MHz clock domain. A third flip-flop lets the bridge detect the rising edge. The bridge checks each command’s header and CRC-8. I sent corrupted commands to verify that the destination register stayed unchanged.</p>
+<p>This setup also exposed a <a href="motor-speed-controller.html#telemetry">telemetry race in the motor controller</a>. It only appeared when a new packet arrived partway through a read.</p>
+
+<h2 id="digital">The digital logic test</h2>
+<p>I used the simplest design to check the test setup itself. The built-in self-test passed all 100 internal comparisons with CRC-32 <code>0xF1CB7A6F</code>. I then drove all 16 virtual switch patterns through JTAG, checked counter reset and hold, and counted the high cycles for every PWM level.</p>
+<p>All 16 settings matched their expected counts, from 0 to 256 cycles per frame. These readings come from on-chip counters. Testing the electrical waveform at a pin would require an external instrument.</p>
+<ul class="actions">
+  <li><a class="button" href="https://github.com/limatthew01-hue/analog-front-end-lab/tree/main/projects/zybo-z7">Current Verilog</a></li>
+  <li><a class="button" href="results/hardware_pwm_sweep.csv" download>Download PWM data</a></li>
+</ul>
+
+<figure class="project-figure board-figure">
+<img alt="Digilent Zybo Z7-20 development board" height="686" src="images/zybo-z7-20.png" width="960"/>
+<figcaption>Zybo Z7-20 manufacturer photo by <a href="https://digilent.com/shop/zybo-z7-zynq-7000-arm-fpga-soc-development-board/" rel="noopener noreferrer" target="_blank">Digilent</a>.</figcaption>
+</figure>
+
+<details><summary>Board controls, clocking and PWM design</summary>
+
+<p>These are the physical controls for normal operation. For the automated runs I drove the control values through JTAG.</p>
+
+<div class="table-wrapper" role="region" aria-label="Button controls" tabindex="0"><table>
+<thead><tr><th scope="col">Control</th><th scope="col">LED behavior</th></tr></thead>
+<tbody>
+<tr><td>No mode button</td><td>LD0–LD3 mirror SW0–SW3.</td></tr>
+<tr><td>Hold BTN1</td><td>Four-bit binary count, advancing four times per second.</td></tr>
+<tr><td>Hold BTN2</td><td>PWM brightness on all four LEDs; switches set the duty level.</td></tr>
+<tr><td>BTN1 + BTN2</td><td>Reserved mode with LEDs off.</td></tr>
+<tr><td>BTN0</td><td>Reset, with priority over every mode.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Clocking and inputs</h2>
+
+<p>The design uses the board’s 125 MHz programmable-logic clock. A clock enable advances the counter every 31,250,000 cycles. The counter runs in the system clock domain throughout.</p>
+
+<p>Switches and buttons pass through two flip-flops before reaching the logic. The buttons select held states, so the design does not count button edges. The synchronizers reduce metastability risk. Mechanical contact bounce is a separate issue.</p>
+
+<h2>PWM design</h2>
+
+<p>An eight-bit phase counter creates a 256-cycle frame. The nominal PWM frequency is 125 MHz ÷ 256 = 488.28125 kHz. A new duty setting is captured at the frame boundary so a switch change cannot insert another pulse midway through a frame.</p>
+
+<p>Switch values 0, 4, 8, 12, and 15 select 0%, 25%, 50%, 75%, and 100% duty. Values 1–14 use steps of 1/16. Value 15 switches fully on. The first frame after reset is off while the initial duty setting is captured.</p>
+
+</details>
+
+<h2 id="simulation">Original RTL simulation</h2>
+
+<p>The original Icarus Verilog testbench shortened the counter divider to four cycles. The board build uses 31,250,000 cycles.</p>
+
+<div class="table-wrapper" role="region" aria-label="Simulation results" tabindex="0"><table>
+<thead><tr><th scope="col">Block</th><th scope="col">Checks passed</th></tr></thead>
+<tbody>
+<tr><td>Switch/LED</td><td>All 16 switch combinations.</td></tr>
+<tr><td>Counter</td><td>Reset, tick spacing, 15 → 0 wrap, pause/resume, and divider = 1.</td></tr>
+<tr><td>PWM</td><td>All 16 duty levels, both endpoints, reset, and a duty change during a frame.</td></tr>
+<tr><td>Top level</td><td>Input settling, mode selection, counter output, full-on PWM, reset priority, and reserved mode.</td></tr>
+</tbody>
+</table></div>
+
+<figure class="project-figure">
+<img alt="RTL simulation traces show 0, 64, 128, 192, and 256 high cycles in a 256-cycle PWM frame for 0, 25, 50, 75, and 100 percent duty" height="520" loading="lazy" src="images/zybo-pwm-simulation.svg" width="880"/>
+<figcaption>One simulated PWM frame per setting, plotted from the testbench output.</figcaption>
+</figure>
+
+<p><a href="projects/zybo-z7/results/simulation.txt">Read the simulation log</a> · <a download="" href="projects/zybo-z7/results/pwm_samples.csv">Download sampled PWM data</a></p>
+
+<p class="project-links"><a href="https://github.com/limatthew01-hue/analog-front-end-lab/tree/5801f0550999b00ca7c417490fcc8ce3fed54813/projects/zybo-z7" rel="noopener noreferrer" target="_blank">Original simulation source on GitHub</a></p>
+
+<details class="project-files"><summary>Original simulation files and reproduction steps</summary>
+
+<p>The archived ZIP contains the earlier simulation exercises. Unzip it and run <code>make sim</code> with Icarus Verilog installed. The testbench writes its log, a VCD waveform, and the sampled PWM data to <code>build/</code>.</p>
+
+<p>For Vivado, run <code>vivado -mode batch -source scripts/create_project.tcl</code>. Open the generated project, run synthesis and implementation, and review the reports before generating a bitstream.</p>
+
+<p><a href="projects/zybo-z7/README.md">Project README</a> · <a href="projects/zybo-z7/rtl/zybo_demo.v">Top-level Verilog</a> · <a href="projects/zybo-z7/constraints/zybo-z7.xdc">Board constraints</a></p>
+</details>
+
+<h2>Board references</h2>
+<p><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/5801f0550999b00ca7c417490fcc8ce3fed54813/results/reproduction.md">Earlier simulation and host test records</a></p>
+
+<ul>
+<li><a href="https://digilent.com/reference/_media/reference/programmable-logic/zybo-z7/zybo-z7_rm.pdf" rel="noopener noreferrer" target="_blank">Digilent Zybo Z7 reference manual</a> — clock and board I/O.</li>
+<li><a href="https://github.com/Digilent/digilent-xdc/blob/master/Zybo-Z7-Master.xdc" rel="noopener noreferrer" target="_blank">Digilent master XDC</a> — Rev. B pin assignments.</li>
+</ul>
+
+<p class="tools">Verilog · Icarus Verilog · openXC7 · OpenOCD · Zybo Z7-20</p>
+
+<ul class="actions">
+  <li><a class="button" href="index.html#portfolio">Back to Portfolio</a></li>
+  <li><a class="button" download="" href="downloads/Matthew_Li_Zybo_Z7.zip">Simulation archive</a></li>
+</ul>
+
+  </section>
+  </main>
+</body>
+</html>

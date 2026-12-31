@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dual-Channel Sensor Interface PCB | Matthew Li</title>
+  <meta name="description" content="An editable two-layer KiCad sensor interface PCB with buffers, RC filters, BOM, fabrication exports and recorded design checks.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dual-Channel Sensor Interface PCB | Matthew Li">
+  <meta property="og:description" content="An editable two-layer KiCad sensor interface PCB with buffers, RC filters, BOM, fabrication exports and recorded design checks.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>Circuit design</p>
+       <p>KiCad&nbsp;· Analog&nbsp;· PCB layout</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">Dual-Channel Sensor Interface PCB</h1>
+    <p>A small interface board for two slow voltage signals. Each channel scales a 0–6 V input down by half, buffers it with an MCP6002, and filters it before the signal reaches a Nucleo ADC pin.</p>
+
+<p class="project-status">Revision A prototype · CAD checks complete · Fabrication and bench testing pending</p>
+
+<ul class="actions">
+  <li><a class="button" href="https://github.com/limatthew01-hue/analog-front-end-lab/tree/main/projects/sensor-interface-pcb" rel="noopener noreferrer" target="_blank">View KiCad files on GitHub</a></li>
+</ul>
+
+<figure class="project-figure">
+<a href="images/sensor-pcb-layout.svg" rel="noopener noreferrer" target="_blank"><img alt="Native KiCad export of the routed 60 by 40 millimeter sensor interface, with red front copper, a blue back ground plane and yellow silkscreen" height="600" src="images/sensor-pcb-layout.svg" width="900"/></a>
+<figcaption>The actual KiCad layout: front copper in red, back copper in blue, and component labels in yellow. This is a CAD export, not a photograph of a built board.</figcaption>
+</figure>
+
+<h2>Circuit and layout</h2>
+
+<p>The two 33 kΩ resistors at each input form a 2:1 divider. The voltage follower separates that divider from the ADC-side filter. A 10 kΩ resistor between the buffer and a 1 µF capacitor gives a nominal cutoff of 15.9 Hz and keeps the large capacitor off the amplifier’s output pin.</p>
+
+<p>The board runs from 3.3 V and connects to a NUCLEO-F401RE through a four-wire harness. The microcontroller stays on the Nucleo; the custom board contains the analog interface. C1 provides local supply bypassing, and C4 adds capacitance near the power connector.</p>
+
+<div class="table-wrapper" role="region" aria-label="Board specifications" tabindex="0"><table>
+<thead><tr><th scope="col">Board detail</th><th scope="col">Revision A</th></tr></thead>
+<tbody><tr><td>Size and layers</td><td>60 × 40 mm; two copper layers</td></tr>
+<tr><td>Components</td><td>14 electrical components; four mounting holes</td></tr>
+<tr><td>Input and supply</td><td>0–6 V signals; regulated 3.3 V supply</td></tr>
+<tr><td>Routing</td><td>0.25 mm tracks; eight 0.6 / 0.3 mm vias</td></tr>
+<tr><td>Interface</td><td>3V3, GND, ADC0 and ADC1</td></tr></tbody>
+</table></div>
+
+<figure class="project-figure">
+<a href="images/sensor-pcb-schematic.svg" rel="noopener noreferrer" target="_blank"><img alt="Native KiCad schematic showing both input dividers, the MCP6002 pins, output filters, supply capacitors and MCU harness" height="840" loading="lazy" src="images/sensor-pcb-schematic.svg" width="1188"/></a>
+<figcaption>The schematic embeds its symbols. Matching net labels connect the buffers, dividers and filter components. Open the image for a larger view.</figcaption>
+</figure>
+
+<h2>Checks and model</h2>
+
+<p>KiCad 9.0.2 reported zero errors and zero unconnected pads. Four warnings flag differences between the older embedded footprints and the current library copies for J1, J2, J3 and U1. All 36 pin connections across 10 nets match between the PCB, exported schematic and design manifest. Fabrication and schematic ERC are pending.</p>
+
+<p class="project-links"><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/5801f0550999b00ca7c417490fcc8ce3fed54813/projects/sensor-interface-pcb/results/drc-kicad9.txt" rel="noopener noreferrer" target="_blank">Read the KiCad 9 design-rule report</a></p>
+
+<p>The nominal filter model uses an ideal unity buffer. A 401-point ngspice check matches the divider-plus-RC equation to within about 1.3 × 10<sup>−9</sup> V/V. It checks the passive calculation, not the MCP6002’s noise, offset, stability or the real ADC’s input behavior.</p>
+
+<figure class="project-figure">
+<img alt="Nominal ideal-buffer model showing the input divider’s minus six decibel DC gain and the 15.9 hertz output filter cutoff" height="450" loading="lazy" src="images/sensor-pcb-response.svg" width="800"/>
+<figcaption>Calculated response of the nominal circuit. Real capacitor bias effects and component variation still need to be checked on the assembled board.</figcaption>
+</figure>
+
+<h2>Connection to the firmware project</h2>
+
+<div class="table-wrapper" role="region" aria-label="Nucleo connections" tabindex="0"><table>
+<thead><tr><th scope="col">PCB pin</th><th scope="col">Signal</th><th scope="col">NUCLEO-F401RE</th></tr></thead>
+<tbody><tr><td>J1.1</td><td>3V3</td><td>CN6.4</td></tr><tr><td>J1.2</td><td>GND</td><td>CN6.6</td></tr><tr><td>J1.3</td><td>ADC0</td><td>CN8.1 / A0 / PA0</td></tr><tr><td>J1.4</td><td>ADC1</td><td>CN8.2 / A1 / PA1</td></tr></tbody>
+</table></div>
+
+<p>The companion <a href="bare-metal-stm32-logger.html">bare-metal STM32 logger</a> samples these two channels and streams the readings to a computer. The project repository includes the KiCad schematic and board layout, fabrication files, the analog model and the recorded checks.</p>
+
+<h2>Next bench work</h2>
+
+<p>Run schematic ERC, review the fabrication layers and selected part dimensions, then assemble one board. Bring-up starts with supply checks and known DC inputs, followed by DMM comparisons and a scope check of settling and stability. The input divider has no isolation or overvoltage protection; the documented voltage range and power sequence matter.</p>
+
+<p class="project-links">References: <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf" rel="noopener noreferrer" target="_blank">MCP6002 datasheet</a> · <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">Nucleo board manual</a></p>
+
+  </section>
+  </main>
+</body>
+</html>

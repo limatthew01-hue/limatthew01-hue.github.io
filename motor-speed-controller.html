@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- Adapted from Strata by HTML5 UP, html5up.net, CC BY 3.0. See LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motor Speed Controller | Matthew Li</title>
+  <meta name="description" content="Hardware-in-the-loop verification of a Verilog PI controller with an on-chip motor model, UART telemetry and 20 kHz PWM on a Zybo Z7-20.">
+  <meta name="theme-color" content="#1f1815">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Motor Speed Controller | Matthew Li">
+  <meta property="og:description" content="Hardware-in-the-loop verification of a Verilog PI controller with an on-chip motor model, UART telemetry and 20 kHz PWM on a Zybo Z7-20.">
+  <meta property="og:site_name" content="Matthew Li — Engineering Portfolio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2327282b'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/globals.css">
+  <script defer src="assets/js/portfolio.js"></script>
+</head>
+<body class="flex flex-col bg-white font-sans font-normal text-body leading-[1.75] desktop:grid">
+  <a class="skip-link fixed z-10 sr-only focus:not-sr-only focus:fixed" href="#main">Skip to content</a>
+  <div class="sidebar contents text-center desktop:sticky desktop:top-0 desktop:block desktop:h-dvh desktop:overflow-y-auto desktop:text-right">
+    <div class="sidebar-content contents desktop:flex desktop:min-h-full desktop:flex-col desktop:justify-between desktop:gap-8">
+      <header id="header" class="profile">
+    
+    <div class="identity text-balance"><a class="border-0 text-white hover:text-accent" href="index.html#about">Matthew Li</a>
+       <p>Digital control</p>
+       <p>Verilog&nbsp;· Zybo Z7&nbsp;· Python</p>
+       <a class="mt-[1em] inline-block text-[0.8em] text-white" href="index.html#portfolio">Back to Portfolio</a></div>
+    <details class="section-menu mt-[1.25em] text-[0.9em]">
+    <summary class="cursor-pointer hover:text-accent">Sections</summary>
+    <nav aria-label="Portfolio sections" class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 desktop:justify-end">
+      <a href="index.html#about" data-section="about">About me</a>
+      <a href="index.html#portfolio" data-section="portfolio" aria-current="location">Portfolio</a>
+      <a href="index.html#internship-experience" data-section="internship-experience">Experience</a>
+      <a href="index.html#education" data-section="education">Education</a>
+      <a href="index.html#volunteering" data-section="volunteering">Leadership</a>
+      <a href="index.html#skills" data-section="skills">Skills</a>
+      <a href="index.html#contact" data-section="contact">Contact</a>
+      <a href="assets/Matthew_Li_Resume.pdf">Résumé</a>
+      <a href="mailto:limatthewli@umass.edu">Get in touch</a>
+    </nav>
+  </details>
+  </header>
+      <footer id="footer" class="order-last mt-auto">
+    <nav aria-label="Social links" class="flex items-center justify-center gap-[1.25em] desktop:justify-end">
+      <a class="brand" href="https://www.linkedin.com/in/matthew-li-440088285" aria-label="Matthew Li on LinkedIn" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf08c;</span></a>
+      <a class="brand" href="https://github.com/limatthew01-hue" aria-label="Matthew Li on GitHub" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">&#xf09b;</span></a>
+    </nav>
+    <div class="mt-[1em] text-caption leading-[1.75]">
+      <p>© <span id="year">2026</span> Matthew Li · <a href="mailto:limatthewli@umass.edu">Email</a></p>
+      <p>Adapted from <a class="text-accent" href="https://html5up.net/" rel="noopener noreferrer" target="_blank">HTML5 UP</a> · <a href="https://commons.wikimedia.org/wiki/File:UMass_Amherst_Pond.jpg" rel="noopener noreferrer" target="_blank">Campus photo by Lion Hirth</a></p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" class="w-full min-w-0">
+    <section id="project" class="writeup" aria-labelledby="project-title">
+    <h1 id="project-title" class="major">Motor Speed Controller</h1>
+    <p>I built a fixed-point PI controller for a 300 RPM target. To test it without a motor rig, I put a motor model on the same FPGA. With a modeled 90 RPM load step, the controller increased PWM duty from roughly 41% to 47% and the speed estimate reached <strong>294.5–295.2 RPM</strong> across three runs.</p>
+
+<div class="run-links">
+  <p>19 Python tests and 9 Icarus Verilog testbenches passed. The controller also passed 33/33 FPGA checks over three reloads.</p>
+  <p>2,345 LUTs · 1,891 flip-flops · 127.16 MHz post-route Fmax</p>
+  <p><a href="https://github.com/limatthew01-hue/analog-front-end-lab/tree/main/projects/zybo-motor-controller" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/b1287de17988d214740e5b4d43985986048a77f0/projects/zybo-motor-controller/results/hardware_validation.json" target="_blank" rel="noopener noreferrer">Log for one reload</a> · <a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/b1287de17988d214740e5b4d43985986048a77f0/projects/zybo-motor-controller/results/openxc7_build_summary.json" target="_blank" rel="noopener noreferrer">Timing and resources</a> · <a href="fpga-digital-design.html#results">All five designs</a></p>
+  </div>
+
+<h2 id="trace">An on-chip load step</h2>
+<p>At 125 MHz the Verilog controller updates 50 times per second and generates 20 kHz PWM. The motor model converts that PWM into encoder feedback. The controller sees the speed dip after the load changes and increases its drive.</p>
+<figure class="project-figure trace" data-trace="[{&quot;x&quot;:&quot;75.93&quot;,&quot;y&quot;:&quot;234.00&quot;,&quot;dutyY&quot;:&quot;393.20&quot;,&quot;text&quot;:&quot;0.014 s · 0.0 RPM · 32.8% duty · No load&quot;},{&quot;x&quot;:&quot;83.95&quot;,&quot;y&quot;:&quot;231.95&quot;,&quot;dutyY&quot;:&quot;376.40&quot;,&quot;text&quot;:&quot;0.043 s · 4.1 RPM · 35.6% duty · No load&quot;},{&quot;x&quot;:&quot;91.53&quot;,&quot;y&quot;:&quot;217.70&quot;,&quot;dutyY&quot;:&quot;353.00&quot;,&quot;text&quot;:&quot;0.070 s · 32.6 RPM · 39.5% duty · No load&quot;},{&quot;x&quot;:&quot;99.89&quot;,&quot;y&quot;:&quot;207.15&quot;,&quot;dutyY&quot;:&quot;348.20&quot;,&quot;text&quot;:&quot;0.100 s · 53.7 RPM · 40.3% duty · No load&quot;},{&quot;x&quot;:&quot;108.56&quot;,&quot;y&quot;:&quot;184.65&quot;,&quot;dutyY&quot;:&quot;347.60&quot;,&quot;text&quot;:&quot;0.131 s · 98.7 RPM · 40.4% duty · No load&quot;},{&quot;x&quot;:&quot;116.72&quot;,&quot;y&quot;:&quot;174.00&quot;,&quot;dutyY&quot;:&quot;350.00&quot;,&quot;text&quot;:&quot;0.161 s · 120.0 RPM · 40.0% duty · No load&quot;},{&quot;x&quot;:&quot;126.28&quot;,&quot;y&quot;:&quot;155.30&quot;,&quot;dutyY&quot;:&quot;356.00&quot;,&quot;text&quot;:&quot;0.195 s · 157.4 RPM · 39.0% duty · No load&quot;},{&quot;x&quot;:&quot;135.53&quot;,&quot;y&quot;:&quot;146.75&quot;,&quot;dutyY&quot;:&quot;358.40&quot;,&quot;text&quot;:&quot;0.228 s · 174.5 RPM · 38.6% duty · No load&quot;},{&quot;x&quot;:&quot;144.86&quot;,&quot;y&quot;:&quot;133.70&quot;,&quot;dutyY&quot;:&quot;364.40&quot;,&quot;text&quot;:&quot;0.262 s · 200.6 RPM · 37.6% duty · No load&quot;},{&quot;x&quot;:&quot;154.20&quot;,&quot;y&quot;:&quot;123.45&quot;,&quot;dutyY&quot;:&quot;366.80&quot;,&quot;text&quot;:&quot;0.295 s · 221.1 RPM · 37.2% duty · No load&quot;},{&quot;x&quot;:&quot;163.11&quot;,&quot;y&quot;:&quot;119.70&quot;,&quot;dutyY&quot;:&quot;368.00&quot;,&quot;text&quot;:&quot;0.327 s · 228.6 RPM · 37.0% duty · No load&quot;},{&quot;x&quot;:&quot;173.12&quot;,&quot;y&quot;:&quot;113.75&quot;,&quot;dutyY&quot;:&quot;368.60&quot;,&quot;text&quot;:&quot;0.363 s · 240.5 RPM · 36.9% duty · No load&quot;},{&quot;x&quot;:&quot;182.51&quot;,&quot;y&quot;:&quot;109.65&quot;,&quot;dutyY&quot;:&quot;368.60&quot;,&quot;text&quot;:&quot;0.397 s · 248.7 RPM · 36.9% duty · No load&quot;},{&quot;x&quot;:&quot;191.79&quot;,&quot;y&quot;:&quot;108.30&quot;,&quot;dutyY&quot;:&quot;366.80&quot;,&quot;text&quot;:&quot;0.430 s · 251.4 RPM · 37.2% duty · No load&quot;},{&quot;x&quot;:&quot;201.09&quot;,&quot;y&quot;:&quot;106.55&quot;,&quot;dutyY&quot;:&quot;365.00&quot;,&quot;text&quot;:&quot;0.463 s · 254.9 RPM · 37.5% duty · No load&quot;},{&quot;x&quot;:&quot;210.34&quot;,&quot;y&quot;:&quot;104.55&quot;,&quot;dutyY&quot;:&quot;362.00&quot;,&quot;text&quot;:&quot;0.496 s · 258.9 RPM · 38.0% duty · No load&quot;},{&quot;x&quot;:&quot;219.37&quot;,&quot;y&quot;:&quot;104.50&quot;,&quot;dutyY&quot;:&quot;359.00&quot;,&quot;text&quot;:&quot;0.529 s · 259.0 RPM · 38.5% duty · No load&quot;},{&quot;x&quot;:&quot;228.57&quot;,&quot;y&quot;:&quot;102.60&quot;,&quot;dutyY&quot;:&quot;358.40&quot;,&quot;text&quot;:&quot;0.562 s · 262.8 RPM · 38.6% duty · No load&quot;},{&quot;x&quot;:&quot;237.37&quot;,&quot;y&quot;:&quot;100.50&quot;,&quot;dutyY&quot;:&quot;356.00&quot;,&quot;text&quot;:&quot;0.594 s · 267.0 RPM · 39.0% duty · No load&quot;},{&quot;x&quot;:&quot;248.32&quot;,&quot;y&quot;:&quot;100.40&quot;,&quot;dutyY&quot;:&quot;355.40&quot;,&quot;text&quot;:&quot;0.633 s · 267.2 RPM · 39.1% duty · No load&quot;},{&quot;x&quot;:&quot;257.18&quot;,&quot;y&quot;:&quot;98.45&quot;,&quot;dutyY&quot;:&quot;353.60&quot;,&quot;text&quot;:&quot;0.665 s · 271.1 RPM · 39.4% duty · No load&quot;},{&quot;x&quot;:&quot;265.85&quot;,&quot;y&quot;:&quot;97.40&quot;,&quot;dutyY&quot;:&quot;351.80&quot;,&quot;text&quot;:&quot;0.696 s · 273.2 RPM · 39.7% duty · No load&quot;},{&quot;x&quot;:&quot;274.90&quot;,&quot;y&quot;:&quot;97.05&quot;,&quot;dutyY&quot;:&quot;350.00&quot;,&quot;text&quot;:&quot;0.728 s · 273.9 RPM · 40.0% duty · No load&quot;},{&quot;x&quot;:&quot;284.15&quot;,&quot;y&quot;:&quot;95.55&quot;,&quot;dutyY&quot;:&quot;348.80&quot;,&quot;text&quot;:&quot;0.761 s · 276.9 RPM · 40.2% duty · No load&quot;},{&quot;x&quot;:&quot;293.18&quot;,&quot;y&quot;:&quot;94.90&quot;,&quot;dutyY&quot;:&quot;348.80&quot;,&quot;text&quot;:&quot;0.794 s · 278.2 RPM · 40.2% duty · No load&quot;},{&quot;x&quot;:&quot;301.90&quot;,&quot;y&quot;:&quot;94.10&quot;,&quot;dutyY&quot;:&quot;347.60&quot;,&quot;text&quot;:&quot;0.825 s · 279.8 RPM · 40.4% duty · No load&quot;},{&quot;x&quot;:&quot;311.54&quot;,&quot;y&quot;:&quot;93.05&quot;,&quot;dutyY&quot;:&quot;347.00&quot;,&quot;text&quot;:&quot;0.860 s · 281.9 RPM · 40.5% duty · No load&quot;},{&quot;x&quot;:&quot;320.13&quot;,&quot;y&quot;:&quot;91.70&quot;,&quot;dutyY&quot;:&quot;347.00&quot;,&quot;text&quot;:&quot;0.890 s · 284.6 RPM · 40.5% duty · No load&quot;},{&quot;x&quot;:&quot;329.32&quot;,&quot;y&quot;:&quot;91.70&quot;,&quot;dutyY&quot;:&quot;346.40&quot;,&quot;text&quot;:&quot;0.923 s · 284.6 RPM · 40.6% duty · No load&quot;},{&quot;x&quot;:&quot;337.48&quot;,&quot;y&quot;:&quot;90.90&quot;,&quot;dutyY&quot;:&quot;345.80&quot;,&quot;text&quot;:&quot;0.953 s · 286.2 RPM · 40.7% duty · No load&quot;},{&quot;x&quot;:&quot;346.37&quot;,&quot;y&quot;:&quot;90.05&quot;,&quot;dutyY&quot;:&quot;345.20&quot;,&quot;text&quot;:&quot;0.985 s · 287.9 RPM · 40.8% duty · No load&quot;},{&quot;x&quot;:&quot;355.35&quot;,&quot;y&quot;:&quot;90.00&quot;,&quot;dutyY&quot;:&quot;345.20&quot;,&quot;text&quot;:&quot;1.017 s · 288.0 RPM · 40.8% duty · No load&quot;},{&quot;x&quot;:&quot;364.40&quot;,&quot;y&quot;:&quot;88.95&quot;,&quot;dutyY&quot;:&quot;344.00&quot;,&quot;text&quot;:&quot;1.049 s · 290.1 RPM · 41.0% duty · No load&quot;},{&quot;x&quot;:&quot;372.59&quot;,&quot;y&quot;:&quot;88.60&quot;,&quot;dutyY&quot;:&quot;344.00&quot;,&quot;text&quot;:&quot;1.079 s · 290.8 RPM · 41.0% duty · No load&quot;},{&quot;x&quot;:&quot;381.31&quot;,&quot;y&quot;:&quot;88.15&quot;,&quot;dutyY&quot;:&quot;344.00&quot;,&quot;text&quot;:&quot;1.110 s · 291.7 RPM · 41.0% duty · No load&quot;},{&quot;x&quot;:&quot;390.54&quot;,&quot;y&quot;:&quot;88.00&quot;,&quot;dutyY&quot;:&quot;343.40&quot;,&quot;text&quot;:&quot;1.143 s · 292.0 RPM · 41.1% duty · No load&quot;},{&quot;x&quot;:&quot;399.87&quot;,&quot;y&quot;:&quot;87.80&quot;,&quot;dutyY&quot;:&quot;342.80&quot;,&quot;text&quot;:&quot;1.177 s · 292.4 RPM · 41.2% duty · No load&quot;},{&quot;x&quot;:&quot;409.71&quot;,&quot;y&quot;:&quot;87.70&quot;,&quot;dutyY&quot;:&quot;342.20&quot;,&quot;text&quot;:&quot;1.212 s · 292.6 RPM · 41.3% duty · Load on&quot;},{&quot;x&quot;:&quot;418.62&quot;,&quot;y&quot;:&quot;87.65&quot;,&quot;dutyY&quot;:&quot;342.20&quot;,&quot;text&quot;:&quot;1.244 s · 292.7 RPM · 41.3% duty · Load on&quot;},{&quot;x&quot;:&quot;429.99&quot;,&quot;y&quot;:&quot;89.70&quot;,&quot;dutyY&quot;:&quot;341.00&quot;,&quot;text&quot;:&quot;1.285 s · 288.6 RPM · 41.5% duty · Load on&quot;},{&quot;x&quot;:&quot;439.13&quot;,&quot;y&quot;:&quot;91.60&quot;,&quot;dutyY&quot;:&quot;336.80&quot;,&quot;text&quot;:&quot;1.318 s · 284.8 RPM · 42.2% duty · Load on&quot;},{&quot;x&quot;:&quot;448.02&quot;,&quot;y&quot;:&quot;92.65&quot;,&quot;dutyY&quot;:&quot;332.00&quot;,&quot;text&quot;:&quot;1.349 s · 282.7 RPM · 43.0% duty · Load on&quot;},{&quot;x&quot;:&quot;455.93&quot;,&quot;y&quot;:&quot;95.10&quot;,&quot;dutyY&quot;:&quot;330.20&quot;,&quot;text&quot;:&quot;1.378 s · 277.8 RPM · 43.3% duty · Load on&quot;},{&quot;x&quot;:&quot;465.24&quot;,&quot;y&quot;:&quot;95.45&quot;,&quot;dutyY&quot;:&quot;325.40&quot;,&quot;text&quot;:&quot;1.411 s · 277.1 RPM · 44.1% duty · Load on&quot;},{&quot;x&quot;:&quot;474.52&quot;,&quot;y&quot;:&quot;96.60&quot;,&quot;dutyY&quot;:&quot;323.60&quot;,&quot;text&quot;:&quot;1.445 s · 274.8 RPM · 44.4% duty · Load on&quot;},{&quot;x&quot;:&quot;483.74&quot;,&quot;y&quot;:&quot;96.35&quot;,&quot;dutyY&quot;:&quot;320.00&quot;,&quot;text&quot;:&quot;1.478 s · 275.3 RPM · 45.0% duty · Load on&quot;},{&quot;x&quot;:&quot;493.05&quot;,&quot;y&quot;:&quot;96.20&quot;,&quot;dutyY&quot;:&quot;317.60&quot;,&quot;text&quot;:&quot;1.511 s · 275.6 RPM · 45.4% duty · Load on&quot;},{&quot;x&quot;:&quot;501.41&quot;,&quot;y&quot;:&quot;95.10&quot;,&quot;dutyY&quot;:&quot;315.80&quot;,&quot;text&quot;:&quot;1.541 s · 277.8 RPM · 45.7% duty · Load on&quot;},{&quot;x&quot;:&quot;510.46&quot;,&quot;y&quot;:&quot;94.40&quot;,&quot;dutyY&quot;:&quot;314.60&quot;,&quot;text&quot;:&quot;1.574 s · 279.2 RPM · 45.9% duty · Load on&quot;},{&quot;x&quot;:&quot;520.35&quot;,&quot;y&quot;:&quot;94.75&quot;,&quot;dutyY&quot;:&quot;312.80&quot;,&quot;text&quot;:&quot;1.609 s · 278.5 RPM · 46.2% duty · Load on&quot;},{&quot;x&quot;:&quot;528.60&quot;,&quot;y&quot;:&quot;93.45&quot;,&quot;dutyY&quot;:&quot;312.80&quot;,&quot;text&quot;:&quot;1.639 s · 281.1 RPM · 46.2% duty · Load on&quot;},{&quot;x&quot;:&quot;537.49&quot;,&quot;y&quot;:&quot;92.75&quot;,&quot;dutyY&quot;:&quot;311.60&quot;,&quot;text&quot;:&quot;1.671 s · 282.5 RPM · 46.4% duty · Load on&quot;},{&quot;x&quot;:&quot;546.94&quot;,&quot;y&quot;:&quot;91.45&quot;,&quot;dutyY&quot;:&quot;311.00&quot;,&quot;text&quot;:&quot;1.704 s · 285.1 RPM · 46.5% duty · Load on&quot;},{&quot;x&quot;:&quot;555.32&quot;,&quot;y&quot;:&quot;90.50&quot;,&quot;dutyY&quot;:&quot;311.00&quot;,&quot;text&quot;:&quot;1.735 s · 287.0 RPM · 46.5% duty · Load on&quot;},{&quot;x&quot;:&quot;564.85&quot;,&quot;y&quot;:&quot;90.80&quot;,&quot;dutyY&quot;:&quot;311.60&quot;,&quot;text&quot;:&quot;1.769 s · 286.4 RPM · 46.4% duty · Load on&quot;},{&quot;x&quot;:&quot;573.60&quot;,&quot;y&quot;:&quot;90.40&quot;,&quot;dutyY&quot;:&quot;310.40&quot;,&quot;text&quot;:&quot;1.800 s · 287.2 RPM · 46.6% duty · Load on&quot;},{&quot;x&quot;:&quot;583.58&quot;,&quot;y&quot;:&quot;89.15&quot;,&quot;dutyY&quot;:&quot;309.80&quot;,&quot;text&quot;:&quot;1.836 s · 289.7 RPM · 46.7% duty · Load on&quot;},{&quot;x&quot;:&quot;593.02&quot;,&quot;y&quot;:&quot;88.45&quot;,&quot;dutyY&quot;:&quot;309.80&quot;,&quot;text&quot;:&quot;1.870 s · 291.1 RPM · 46.7% duty · Load on&quot;},{&quot;x&quot;:&quot;601.85&quot;,&quot;y&quot;:&quot;89.25&quot;,&quot;dutyY&quot;:&quot;309.20&quot;,&quot;text&quot;:&quot;1.902 s · 289.5 RPM · 46.8% duty · Load on&quot;},{&quot;x&quot;:&quot;609.71&quot;,&quot;y&quot;:&quot;88.55&quot;,&quot;dutyY&quot;:&quot;308.00&quot;,&quot;text&quot;:&quot;1.930 s · 290.9 RPM · 47.0% duty · Load on&quot;},{&quot;x&quot;:&quot;618.38&quot;,&quot;y&quot;:&quot;88.30&quot;,&quot;dutyY&quot;:&quot;307.40&quot;,&quot;text&quot;:&quot;1.961 s · 291.4 RPM · 47.1% duty · Load on&quot;},{&quot;x&quot;:&quot;627.66&quot;,&quot;y&quot;:&quot;87.20&quot;,&quot;dutyY&quot;:&quot;308.60&quot;,&quot;text&quot;:&quot;1.994 s · 293.6 RPM · 46.9% duty · Load on&quot;},{&quot;x&quot;:&quot;636.96&quot;,&quot;y&quot;:&quot;87.25&quot;,&quot;dutyY&quot;:&quot;308.00&quot;,&quot;text&quot;:&quot;2.028 s · 293.5 RPM · 47.0% duty · Load on&quot;},{&quot;x&quot;:&quot;645.96&quot;,&quot;y&quot;:&quot;87.35&quot;,&quot;dutyY&quot;:&quot;307.40&quot;,&quot;text&quot;:&quot;2.060 s · 293.3 RPM · 47.1% duty · Load on&quot;},{&quot;x&quot;:&quot;654.49&quot;,&quot;y&quot;:&quot;86.60&quot;,&quot;dutyY&quot;:&quot;307.40&quot;,&quot;text&quot;:&quot;2.091 s · 294.8 RPM · 47.1% duty · Load on&quot;},{&quot;x&quot;:&quot;662.74&quot;,&quot;y&quot;:&quot;86.80&quot;,&quot;dutyY&quot;:&quot;306.80&quot;,&quot;text&quot;:&quot;2.120 s · 294.4 RPM · 47.2% duty · Load on&quot;},{&quot;x&quot;:&quot;671.71&quot;,&quot;y&quot;:&quot;86.30&quot;,&quot;dutyY&quot;:&quot;307.40&quot;,&quot;text&quot;:&quot;2.152 s · 295.4 RPM · 47.1% duty · Load on&quot;},{&quot;x&quot;:&quot;683.30&quot;,&quot;y&quot;:&quot;86.60&quot;,&quot;dutyY&quot;:&quot;306.80&quot;,&quot;text&quot;:&quot;2.194 s · 294.8 RPM · 47.2% duty · Load on&quot;}]">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-label="Logged speed estimate and PWM duty over 2.2 seconds of a motor model test">
+    <rect width="720" height="480" fill="#fff"/>
+    <g font-family="Source Sans Pro, Arial, sans-serif" font-size="21" fill="#4d5962">
+    <rect x="409.7072727272727" y="63" width="275.2927272727273" height="347" fill="#edf6f3"/>
+    <path d="M72 234 H685" stroke="#d2dcdb"/><text x="60" y="241" text-anchor="end">0</text><path d="M72 184 H685" stroke="#d2dcdb"/><text x="60" y="191" text-anchor="end">100</text><path d="M72 134 H685" stroke="#d2dcdb"/><text x="60" y="141" text-anchor="end">200</text><path d="M72 84 H685" stroke="#d2dcdb"/><text x="60" y="91" text-anchor="end">300</text><path d="M72 410 H685" stroke="#d2dcdb"/><text x="60" y="417" text-anchor="end">30</text><path d="M72 350 H685" stroke="#d2dcdb"/><text x="60" y="357" text-anchor="end">40</text><path d="M72 290 H685" stroke="#d2dcdb"/><text x="60" y="297" text-anchor="end">50</text>
+    <text x="72" y="42" font-size="24" fill="#186d59">Speed estimate (RPM)</text>
+    <text x="72" y="281" font-size="24" fill="#265b91">PWM duty (%)</text>
+    <path d="M72 84 H685" stroke="#80898e" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M409.7072727272727 54 V410" stroke="#7a8887" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="418.7072727272727" y="42">Modeled load applied</text>
+    <path d="M72 234 H685 M72 410 H685" stroke="#9aa9a9"/>
+    <polyline stroke="#18795e" fill="none" stroke-width="4.5" stroke-linejoin="round" points="75.93,234.00 83.95,231.95 91.53,217.70 99.89,207.15 108.56,184.65 116.72,174.00 126.28,155.30 135.53,146.75 144.86,133.70 154.20,123.45 163.11,119.70 173.12,113.75 182.51,109.65 191.79,108.30 201.09,106.55 210.34,104.55 219.37,104.50 228.57,102.60 237.37,100.50 248.32,100.40 257.18,98.45 265.85,97.40 274.90,97.05 284.15,95.55 293.18,94.90 301.90,94.10 311.54,93.05 320.13,91.70 329.32,91.70 337.48,90.90 346.37,90.05 355.35,90.00 364.40,88.95 372.59,88.60 381.31,88.15 390.54,88.00 399.87,87.80 409.71,87.70 418.62,87.65 429.99,89.70 439.13,91.60 448.02,92.65 455.93,95.10 465.24,95.45 474.52,96.60 483.74,96.35 493.05,96.20 501.41,95.10 510.46,94.40 520.35,94.75 528.60,93.45 537.49,92.75 546.94,91.45 555.32,90.50 564.85,90.80 573.60,90.40 583.58,89.15 593.02,88.45 601.85,89.25 609.71,88.55 618.38,88.30 627.66,87.20 636.96,87.25 645.96,87.35 654.49,86.60 662.74,86.80 671.71,86.30 683.30,86.60"/>
+    <polyline stroke="#2f69a3" fill="none" stroke-width="4.5" stroke-linejoin="round" points="75.93,393.20 83.95,376.40 91.53,353.00 99.89,348.20 108.56,347.60 116.72,350.00 126.28,356.00 135.53,358.40 144.86,364.40 154.20,366.80 163.11,368.00 173.12,368.60 182.51,368.60 191.79,366.80 201.09,365.00 210.34,362.00 219.37,359.00 228.57,358.40 237.37,356.00 248.32,355.40 257.18,353.60 265.85,351.80 274.90,350.00 284.15,348.80 293.18,348.80 301.90,347.60 311.54,347.00 320.13,347.00 329.32,346.40 337.48,345.80 346.37,345.20 355.35,345.20 364.40,344.00 372.59,344.00 381.31,344.00 390.54,343.40 399.87,342.80 409.71,342.20 418.62,342.20 429.99,341.00 439.13,336.80 448.02,332.00 455.93,330.20 465.24,325.40 474.52,323.60 483.74,320.00 493.05,317.60 501.41,315.80 510.46,314.60 520.35,312.80 528.60,312.80 537.49,311.60 546.94,311.00 555.32,311.00 564.85,311.60 573.60,310.40 583.58,309.80 593.02,309.80 601.85,309.20 609.71,308.00 618.38,307.40 627.66,308.60 636.96,308.00 645.96,307.40 654.49,307.40 662.74,306.80 671.71,307.40 683.30,306.80"/>
+    <text x="72" y="448" text-anchor="middle">0</text><text x="211.3181818181818" y="448" text-anchor="middle">0.5</text><text x="350.6363636363636" y="448" text-anchor="middle">1</text><text x="489.95454545454544" y="448" text-anchor="middle">1.5</text><text x="629.2727272727273" y="448" text-anchor="middle">2</text><text x="687" y="448" text-anchor="end">s</text>
+    <g data-trace-cursor hidden><path d="M0 63 V410" stroke="#243735" stroke-width="2"/>
+      <circle r="7.5" fill="#18795e" stroke="white" stroke-width="3"/>
+      <circle r="7.5" fill="#2f69a3" stroke="white" stroke-width="3"/></g>
+    </g></svg>
+    <div hidden class="sample-control">
+      <label for="trace-position">Inspect a recorded sample</label>
+      <input id="trace-position" type="range" min="0" max="67" value="44" step="1">
+      <output for="trace-position">1.445 s · 274.8 RPM · 44.4% duty · Load on</output>
+    </div>
+    <figcaption>One FPGA run with a modeled load. The speed estimate comes from the controller’s encoder logic. The dashed horizontal line marks 300 RPM. <a href="results/hardware_hil_step_response.csv" download>Download all 68 samples</a></figcaption>
+  </figure>
+<p>The plot shows one run. At the end of the loaded interval, the average speed estimate was 294.54 RPM. This measures how the FPGA controller responds to the model. A motor, independent encoder and external driver still need bench testing.</p>
+
+<h2 id="telemetry">The good packet that failed its checksum</h2>
+<p>On the second reload, my Python test flagged a bad UART packet. The FPGA’s CRC error counter still read zero. I checked how the host retrieved the packet and found that it took three separate JTAG reads.</p>
+<p>If the UART updated between reads, the host could combine the first word of one packet with the last two words of the next. I changed the <a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/b1287de17988d214740e5b4d43985986048a77f0/projects/zybo-motor-controller/rtl/motor_top.v#L300-L308">register logic</a> to latch the remaining words when the first one was read. All three values now come from a single snapshot.</p>
+<p>After the fix, each reload produced 44–45 valid frames and zero CRC failures in the on-chip UART loopback. I also injected a driver fault, an invalid encoder transition and a stall timeout. Each forced PWM duty to zero until the fault was cleared.</p>
+
+<h2>Earlier RTL simulation</h2>
+<p>The simulation below uses a different clock and an earlier motor model. Its recovery time belongs to that experiment alone.</p>
+
+<figure class="project-figure"><img alt="Simulated motor reaches a 300 RPM target, slows under a load at two seconds, then recovers as PWM increases; a stop at four seconds removes drive" height="620" src="images/motor-closed-loop.svg" width="900"/><figcaption>Actual controller RTL connected to a behavioral motor and encoder. For simulation, the clock and PWM are scaled to 200 kHz and 1 kHz; the 50 Hz control update and controller constants stay the same.</figcaption></figure>
+
+<details><summary>Simulated recovery, fault handling and planned wiring</summary>
+
+<p>With a 300 RPM target, an assumed load is applied at 2 s. The motor initially slows, then the controller raises its drive from about 41.7% to 54.3%. Its average speed over the final half-second of the loaded interval is 298.1 RPM.</p>
+
+<div class="table-wrapper" role="region" aria-label="Controller performance" tabindex="0"><table><thead><tr><th scope="col">Quantity</th><th scope="col">Simulated result</th></tr></thead><tbody>
+<tr><td>Target</td><td>300 RPM</td></tr>
+<tr><td>Mean speed after load</td><td>298.13 RPM</td></tr>
+<tr><td>Mean absolute error after load</td><td>1.87 RPM</td></tr>
+<tr><td>Recovery to within ±2%</td><td>1.04 s</td></tr>
+<tr><td>Fixed-duty comparison after load</td><td>210.24 RPM</td></tr>
+</tbody></table></div>
+
+<figure class="project-figure"><img alt="Feedback recovers near 300 RPM after the assumed disturbance, while a fixed 41.7 percent drive settles near 210 RPM" height="400" loading="lazy" src="images/motor-comparison.svg" width="900"/><figcaption>The fixed-duty comparison uses an averaged motor model. Both models assume a 720 RPM no-load speed and a 0.12 s time constant. These parameters have not been fitted to a real motor.</figcaption></figure>
+
+<p>I also swept 54 combinations of motor gain, time constant, target speed, and load in the Python model. Some targets exceed the available drive; the controller keeps its duty limit and retains a speed error. The sweep checks behavior inside the assumed model, rather than establishing physical performance.</p>
+
+<h2>Fault handling</h2>
+
+<p>Motion requires both an accepted PC command and the physical arm switch. The controller latches a fault for a driver error, a 500 ms command timeout, missing encoder motion at significant duty, invalid quadrature transitions, or reverse encoder motion. Clearing a fault requires the arm switch OFF and a stopped command.</p>
+
+<p>Stopping removes drive and lets the motor coast. The design uses one direction and does not provide active braking or current measurement.</p>
+
+<h3>Proposed external hardware</h3>
+
+<p>The proposed setup uses a small 6 V motor with an encoder, a DRV8833 carrier, a separate motor supply, and a 3.3 V USB-to-UART adapter. The external adapter connects to the FPGA’s JE header; the Zybo’s built-in USB serial port connects to its processing system.</p>
+
+<figure class="project-figure"><img alt="Connection overview linking a 3.3 V serial adapter, Zybo FPGA, DRV8833 driver, independently powered motor, and encoder feedback" height="680" loading="lazy" src="images/motor-wiring.svg" width="1000"/><figcaption>The project includes an exact pin table, encoder calibration, parts references, and a step-by-step first run. Encoder logic uses 3.3 V; motor winding power goes through the driver.</figcaption></figure>
+
+<p><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/main/projects/zybo-motor-controller/docs/hardware.md" rel="noopener noreferrer" target="_blank">Parts and wiring guide</a> · <a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/main/projects/zybo-motor-controller/docs/protocol.md" rel="noopener noreferrer" target="_blank">Serial protocol and fault definitions</a></p>
+
+<p class="project-links"><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/5801f0550999b00ca7c417490fcc8ce3fed54813/results/reproduction.md" rel="noopener noreferrer" target="_blank">View the December RTL and host test rerun</a></p>
+
+</details>
+
+<h2>Test files</h2>
+
+<p>The current repository passes 19 Python tests and nine Icarus Verilog testbenches. Checks include all 1,001 duty requests at both a test frame length and the production 6,250-clock frame, 541 fixed-point PI vectors, UART error handling, fault latching, and commands traveling through the board top to PWM output.</p>
+
+<pre><code>python -m pip install -r requirements.txt
+python scripts/run_checks.py
+python scripts/report.py
+python -m host.panel --demo</code></pre>
+
+<p>Use the <a href="https://github.com/limatthew01-hue/analog-front-end-lab/tree/main/projects/zybo-motor-controller">current project on GitHub</a> for the controller, on-chip model and tests. The <a href="downloads/Matthew_Li_Zybo_Motor_Controller.zip" download>original simulation archive</a> predates the board tests. The Python panel also has a software-only demo mode.</p>
+
+<p><a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/main/projects/zybo-motor-controller/results/report.md" rel="noopener noreferrer" target="_blank">Results report</a> · <a href="https://github.com/limatthew01-hue/analog-front-end-lab/blob/main/projects/zybo-motor-controller/results/verification.txt" rel="noopener noreferrer" target="_blank">Verification log</a></p>
+
+<p class="tools">Verilog · FPGA · Feedback control · PWM · Quadrature encoder · Python</p>
+
+<ul class="actions">
+  <li><a class="button" href="index.html#portfolio">Back to Portfolio</a></li>
+</ul>
+
+  </section>
+  </main>
+</body>
+</html>

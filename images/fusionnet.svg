@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" role="img" aria-labelledby="title detail">
+<title id="title">FusionNet on the Zybo Z7-20</title>
+<desc id="detail">The optical branch provides 64 features, the LiDAR branch 32, and the RF branch 32. All 128 feed the INT8 classifier that returns eight scores.</desc>
+<rect fill="white" width="720" height="480"/>
+<g font-family="Source Sans Pro,Arial,sans-serif" text-anchor="middle" font-size="29" fill="#344856">
+ <g fill="none" stroke-width="4">
+  <path stroke="#22785f" d="M225 98 H284 Q304 98 304 118 V186 Q304 206 324 206 H378"/>
+  <path stroke="#396d98" d="M225 240 H378"/>
+  <path stroke="#a15d36" d="M225 382 H284 Q304 382 304 362 V294 Q304 274 324 274 H378"/>
+  <path stroke="#627384" d="M541 240 H604"/>
+ </g>
+ <g stroke-width="2">
+  <rect x="36" y="46" width="190" height="104" rx="8" fill="#e8f5f0" stroke="#22785f"/>
+  <rect x="36" y="188" width="190" height="104" rx="8" fill="#eef4fa" stroke="#396d98"/>
+  <rect x="36" y="330" width="190" height="104" rx="8" fill="#fff3e9" stroke="#a15d36"/>
+  <rect x="377" y="142" width="164" height="196" rx="8" fill="#f6f9f9" stroke="#627384"/>
+ </g>
+ <text x="131" y="90">Optical</text><text x="131" y="127" font-size="24">64 features</text>
+ <text x="131" y="232">LiDAR</text><text x="131" y="269" font-size="24">32 features</text>
+ <text x="131" y="374">RF</text><text x="131" y="411" font-size="24">32 features</text>
+ <text x="459" y="200">Fusion</text><text x="459" y="248" font-size="23">128 inputs</text><text x="459" y="289" font-size="23">INT8</text>
+ <g stroke="#226c5d" stroke-width="10" stroke-linecap="round">
+  <path d="M605 167 h60 M605 188 h20 M605 209 h20 M605 230 h35 M605 251 h7 M605 272 h30 M605 293 h48 M605 314 h13"/>
+ </g>
+ <text x="631" y="369" font-size="25">8 scores</text>
+</g>
+</svg>
